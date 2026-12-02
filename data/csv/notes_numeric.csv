@@ -1,0 +1,177 @@
+﻿Class,Category,Entity,Scope,Skill Variant,Post-PTR change,S15,S16,Unit,Positive or Negative change,Range (midpoint),Δ,×,Linked to skill payload,Patch-note line
+Barbarian,Skills,Frenzy,Proc Chance,Throwing Variant,,30.0,50.0,%,Positive,,20.0,1.6666666666666667,,Throwing Variant - Increased Iron Shrapnel chance from 30% to 50%.
+Barbarian,Skills,Frenzy,Proc Chance,Raging Variant,,75.0,100.0,%,Positive,,25.0,1.3333333333333333,,"Raging Variant - Increased fiery explosion chance from Lucky Hit from 75% to 100%, and explosion now triggers on the target instead of player."
+Barbarian,Skills,Double Swing,Damage,,,75.0,150.0,%,Positive,,75.0,2.0,0,Damage increased from 75% to 150% per swing.
+Barbarian,Skills,Double Swing,Damage,Flurry Variant,yes,75.0,113.0,%,Positive,,38.0,1.5066666666666666,,Flurry Variant - Increased damage from 75% to 113%.
+Barbarian,Skills,Double Swing,Damage,Twister Variant,yes,75.0,113.0,%,Positive,,38.0,1.5066666666666666,,Twister Variant - Increased damage from 75% to 113%.
+Barbarian,Skills,Double Swing,Area of Effect,Slice and Dice Variant,yes,200.0,100.0,%,Negative,,-100.0,0.5,,Reduced area of effect from 200% to 100%.
+Barbarian,Skills,War Cry,Damage,Mighty Roar Variant,,10.0,20.0,%,Positive,,10.0,2.0,,Mighty Roar Variant - Increased from 10% to 20%.
+Barbarian,Skills,Charge,Damage,Battering Ram Variant,,252.0,126.0,%,Negative,,-126.0,0.5,12,Battering Ram Variant - Burning damage decreased from 252% to 126%.
+Barbarian,Paragon,Ambidextrous Glyph,Damage,,,8.0,15.0,%[x],Positive,,7.0,1.875,,Damage increased from 8%[x] to 15%[x].
+Barbarian,Legendary Aspects,Limitless Rage Aspect,Damage,,,0.175,0.625,%[x],Positive,yes,0.45,3.5714285714285716,,Increased damage bonus from 0.15-0.2%[x] to 0.5-0.75%[x].
+Barbarian,Legendary Aspects,Aspect of Incendiary Fissures,Damage,,,50.0,100.0,%[x],Positive,yes,50.0,2.0,,Damage increased from 40-60%[x] to 80-120%[x].
+Barbarian,Talisman,Sescheron's Fury,Cast Speed,,yes,50.0,25.0,%,Positive,,-25.0,0.5,,Cast Speed penalty reduced from 50% to 25%.
+Barbarian,Talisman,Sescheron's Fury,Damage,,yes,120.0,80.0,%,Negative,,-40.0,0.6666666666666666,,Damage bonus reduced from 120% to 80%.
+Barbarian,Talisman,Sescheron's Fury,Maximum Life,,,30.0,40.0,%,Positive,,10.0,1.3333333333333333,,3-Piece Set Bonus increased from 30% to 40%.
+Barbarian,Talisman,Sescheron's Fury,Damage,,yes,600.0,500.0,%,Negative,,-100.0,0.8333333333333334,,5-Piece Set Bonus: Damage bonus reduced from 600% to 500%.
+Druid,Skills,Landslide,Resource Cost,,yes,30.0,25.0,Spirit,Positive,,-5.0,0.8333333333333334,,Spirit Cost reduced from 30 to 25.
+Druid,Skills,Boulder,Lucky Hit Chance,,yes,4.0,7.0,%,Positive,,3.0,1.75,,Lucky Hit Chance increased from 4% to 7%.
+Druid,Skills,Boulder,Damage,,yes,60.0,120.0,%,Positive,,60.0,2.0,"0,12,10,1,2",Base Damage increased from 60% to 120%.
+Druid,Skills,Grizzly Rage,Cooldown Speed,,yes,120.0,100.0,s,Positive,,-20.0,0.8333333333333334,,Cooldown reduced from 120 Seconds to 100 Seconds.
+Druid,Skills,Claw,Proc Chance,Lightning Variant,yes,20.0,50.0,%,Positive,,30.0,2.5,,Increased the Chance to spawn Dancing Bolts from 20% to 50%.
+Druid,Skills,Pulverize,Damage,,yes,175.0,250.0,%,Positive,,75.0,1.4285714285714286,0,Increased Base Damage from 175% to 250%.
+Druid,Skills,Pulverize,Damage,Shockwave Variant,yes,210.0,300.0,%,Positive,,90.0,1.4285714285714286,1,Damage increased from 210% to 300%.
+Druid,Skills,Pulverize,Damage,Mega Bear Punch Variant,yes,455.0,650.0,%,Positive,,195.0,1.4285714285714286,"7,13",Mega Bear Punch Variant: Increased Damage from 455% to 650%. Slightly increased size of punch.
+Druid,Skills,Trample,Damage,,yes,75.0,150.0,%,Positive,,75.0,2.0,"0,17,10",Base Damage Increased from 75% to 150%.
+Druid,Skills,Trample,Damage,Trampled Earth Variant,yes,120.0,240.0,%,Positive,,120.0,2.0,13,Trampled Earth Variant: Damage increased from 120% to 240%.
+Druid,Skills,Lacerate,Damage,,yes,600.0,900.0,%,Positive,,300.0,1.5,1,Damage increased from 600% to 900%.
+Druid,Paragon,Untamed Legendary Node,Damage,,,20.0,25.0,%,Positive,,5.0,1.25,,Increased damage per Companion skill from 20% to 25%.
+Druid,Paragon,Bane Glyph,Proc Chance,,yes,15.0,20.0,%,Positive,,5.0,1.3333333333333333,,Chance to deal double damage increased from 15% to 20%.
+Druid,Paragon,Earth and Sky Glyph,Damage,,yes,18.0,20.0,%,Positive,,2.0,1.1111111111111112,,Damage increased from 18% to 20%.
+Druid,Paragon,Electrocution Glyph,Damage vs Debuffed,,yes,20.0,35.0,%,Positive,,15.0,1.75,,Damage to enemies damaged by Dancing Bolts increased from 20% to 35%.
+Druid,Paragon,Fang and Claw Glyph,Damage,,yes,15.0,20.0,%,Positive,,5.0,1.3333333333333333,,Damage increased from 15% to 20%.
+Druid,Paragon,Human Glyph,Damage & Damage Reduction,,yes,12.0,20.0,%,Positive,,8.0,1.6666666666666667,,Damage and Damage Reduction increased from 12% to 20%.
+Druid,Paragon,Spirit Glyph,Damage per Stack,,yes,3.0,5.0,%,Positive,,2.0,1.6666666666666667,,"Increased damage bonus from 3% to 5%, and the maximum bonus from 12% to 20%."
+Druid,Paragon,Spirit Glyph,Max Damage Bonus,,yes,12.0,20.0,%,Positive,,8.0,1.6666666666666667,,"Increased damage bonus from 3% to 5%, and the maximum bonus from 12% to 20%."
+Druid,Paragon,Tectonic Glyph,Damage vs Crowd Controlled,,yes,15.0,35.0,%,Positive,,20.0,2.3333333333333335,,Increased damage to Crowd Controlled enemies from 15% to 35%.
+Druid,Legendary Aspects,Aspect of the Stampede,Damage,,,25.0,45.0,%,Positive,yes,20.0,1.8,,Increased the bonus companion damage from 15-35% to 35-55%.
+Druid,Legendary Aspects,Aspect of Human Ingenuity,Damage,,,42.5,67.5,%,Positive,yes,25.0,1.588235294117647,,"Increased bonus human damage from 35-50%, to 60-75%."
+Druid,Legendary Aspects,Aspect of the Followed Path,Damage,,yes,50.0,70.0,%,Positive,yes,20.0,1.4,,Increased damage from base shapeshift form from 45-55% to 65-75%.
+Druid,Unique Items,Insatiable Fury,Duration,,yes,2.0,5.0,s,Positive,,3.0,2.5,,Increased the time allowed between Tramples from 2 seconds to 5 seconds.
+Druid,Talisman,Song of the Old Mountain,Activation Threshold,,yes,4.0,3.0,stacks,Positive,,-1.0,0.75,,Decreased the Fossilize stacks required to Petrify from 4 to 3.
+Druid,Talisman,Song of the Old Mountain,Damage per Stack,,yes,15.0,20.0,%,Positive,,5.0,1.3333333333333333,,Increased the Damage Bonus per Fossilize stack from 15% to 20%.
+Druid,Talisman,Song of the Old Mountain,Duration,,yes,3.0,5.0,s,Positive,,2.0,1.6666666666666667,,Increased the duration of Petrify from 3 to 5 seconds.
+Druid,Talisman,Song of the Old Mountain,Damage,,,200.0,300.0,%,Positive,,100.0,1.5,,Explosion damage increased from 200% to 300%.
+Necromancer,General,Blood Orbs,Healing,,,15.0,10.0,%,Negative,,-5.0,0.6666666666666666,,Healing reduced from 15% to 10% of Maximum Life.
+Necromancer,Skills,Bone Spear,Damage,,,160.0,175.0,%,Positive,,15.0,1.09375,"0,5",Damage increased from 160% to 175%.
+Necromancer,Skills,Blood Lance,Damage,,,160.0,175.0,%,Positive,,15.0,1.09375,"0,5,1,2",Damage increased from 160% to 175%.
+Necromancer,Skills,Blood Surge,Damage,,,125.0,140.0,%,Positive,,15.0,1.12,"0,7",Nova damage increased from 125% to 140%.
+Necromancer,Skills,Blood Surge,Damage,You and What Army Variant,yes,20.0,40.0,%,Positive,,20.0,2.0,"1,3",You and What Army Variant damage increased from 20% to 40%.
+Necromancer,Skills,Blood Surge,Damage,Bloodbath Variant,yes,140.0,160.0,%,Positive,,20.0,1.1428571428571428,,Bloodbath Variant damage increased from 140% to 160%.
+Necromancer,Skills,Sever,Damage,,,100.0,120.0,%,Positive,,20.0,1.2,0,Scythe attack damage increased from 100% to 120%.
+Necromancer,Skills,Decrepify,Healing,Life Tap Variant,,10.0,5.0,%,Negative,,-5.0,0.5,,Life Tap Variant - Healing reduced from 10% to 5% of Maximum Life.
+Necromancer,Skills,Skeleton Warriors,Healing,,,2.0,1.0,%,Negative,,-1.0,0.5,,Healing Upgrade - Healing reduced from 2% to 1% of Maximum Life.
+Necromancer,Skills,Blood Wave,Damage,,,30.0,20.0,%[x],Negative,,-10.0,0.6666666666666666,,Damage Bonus Upgrade reduced from 30%[x] to 20%[x].
+Necromancer,Book of the Dead,Defenders Warriors Sacrifice Bonus,Resistance,,,40.0,100.0,%[+],Positive,,60.0,2.5,,Resistance gain increased from 40%[+] to 100%[+].
+Necromancer,Book of the Dead,Reapers Warriors Sacrifice Bonus,Damage,,,15.0,40.0,%[x],Positive,,25.0,2.6666666666666665,,"Before: You deal 15%[x] increased damage, but the amount of Reapers you can Summon is reduced by 50%. Now: Your Core Skills deal 40%[x] increased damage, but the amount of Reapers you can Summon is reduced by 50%."
+Necromancer,Book of the Dead,Shadow Mages Sacrifice Bonus,Max Resource,,,20.0,40.0,Essence,Positive,,20.0,2.0,,Maximum Essence increased from 20 to 40.
+Necromancer,Book of the Dead,Shadow Mages Upgrade 2,Barrier,,yes,3.0,2.0,%,Negative,,-1.0,0.6666666666666666,,Barrier amount per attack reduced from 3% to 2%.
+Necromancer,Book of the Dead,Bone Mages Sacrifice Bonus,Damage,,,20.0,40.0,%[x],Positive,,20.0,2.0,,Damage bonus increased from 20%[x] to 40%[x].
+Necromancer,Book of the Dead,Blood Golem Upgrade 1,Healing,,,30.0,15.0,%,Positive,,-15.0,0.5,,Amount of health drained from friendly Minions reduced from 30% to 15% of their Maximum Life.
+Necromancer,Book of the Dead,Blood Golem Upgrade 1,Range,,,5.0,10.0,m,Positive,,5.0,2.0,,Range at which it can drain from friendly Minions increased from 5 to 10 meters.
+Necromancer,Book of the Dead,Blood Golem Sacrifice Bonus,Maximum Life,,yes,20.0,40.0,%,Positive,,20.0,2.0,,Maximum Life increased from 20% to 40%.
+Necromancer,Paragon,Flesh Eater Legendary Node,Damage,,,60.0,70.0,%,Positive,,10.0,1.1666666666666667,,Damage bonus increased from 60% to 70%.
+Necromancer,Paragon,Scent of Death Legendary Node,Damage,,,45.0,60.0,%,Positive,,15.0,1.3333333333333333,,Damage bonus increased from 45% to 60%.
+Necromancer,Paragon,Bone Graft Legendary Node,Damage,,,60.0,70.0,%,Positive,,10.0,1.1666666666666667,,Damage bonus increased from 60% to 70%.
+Necromancer,Paragon,Wither Legendary Node,Proc Chance,,,20.0,25.0,%,Positive,,5.0,1.25,,Chance for increased damage increased from 20% to 25%.
+Necromancer,Paragon,Frailty Legendary Node,Damage,,,60.0,70.0,%,Positive,,10.0,1.1666666666666667,,Damage bonus increased from 60% to 70%.
+Necromancer,Legendary Aspects,Aspect of Death's Defense,Maximum Life,,yes,25.0,40.0,%,Positive,yes,15.0,1.6,,Maximum Life increased from 20-30% to 30-50%.
+Necromancer,Legendary Aspects,Aspect of the Great Feast,Damage,,yes,45.0,90.0,%[x],Positive,yes,45.0,2.0,,Damage increased from 35-55%[x] to 70-110%[x].
+Necromancer,Legendary Aspects,Aspect of Hardened Bones,Damage Reduction,,yes,20.0,30.0,%,Positive,yes,10.0,1.5,,Damage reduction increased from 15-25% to 25-35%.
+Necromancer,Legendary Aspects,Sacrificial Aspect,Unspecified Bonus,,yes,65.0,85.0,%,Positive,yes,20.0,1.3076923076923077,,Bonus increased from 50-80% to 70-100%.
+Necromancer,Unique Items,Gospel of the Devotee,Damage,,,35.0,45.0,%[x],Positive,yes,10.0,1.2857142857142858,,Damage bonus increased from 30-40%[x] to 40-50%[x].
+Necromancer,Unique Items,Blood Moon Breeches,Proc Chance,,,8.5,5.0,%,Negative,yes,-3.5,0.5882352941176471,,Before: Your Summons have a 7-10% chance to randomly inflict Decrepify or Iron Maiden when they deal damage. Now: Your Summons have a 5% chance to inflict Decrepify or Iron Maiden randomly when they deal damage.
+Necromancer,Unique Items,Cruor's Embrace,Damage,,yes,90.0,130.0,%,Positive,yes,40.0,1.4444444444444444,,Damage increased from 80-100% to 120-140%.
+Necromancer,Unique Items,Deathless Visage,Critical Strike Damage,,yes,65.0,90.0,%[x],Positive,yes,25.0,1.3846153846153846,,Bone Spear Critical Strike Damage increased from 60-70%[x] to 80-100%[x].
+Necromancer,Unique Items,Mutilator Plate,Damage,,yes,85.0,110.0,%[x],Positive,yes,25.0,1.2941176470588236,,Blood Lance damage increased from 80-90%[x] to 100-120%[x].
+Necromancer,Talisman,Radamant's Desecration,Damage,,yes,50.0,70.0,%[x],Positive,,20.0,1.4,,Damage increased from 50%[x] to 70%[x].
+Necromancer,Talisman,Radamant's Desecration,Damage Reduction,,,15.0,30.0,%,Positive,,15.0,2.0,,3-Piece Set Bonus - Damage reduction increased from 15% to 30%.
+Necromancer,Talisman,Peace of the Black Shroud,Damage,,,75.0,90.0,%,Positive,,15.0,1.2,,2-Piece Set Bonus - Damage increased from 75% to 90%.
+Necromancer,Talisman,Peace of the Black Shroud,Damage,,,175.0,200.0,%,Positive,,25.0,1.1428571428571428,,5-Piece Set Bonus - Damage increased from 175% to 200%.
+Paladin,Skills,Fortress,Damage per Stack,,,4.0,2.0,%,Negative,,-2.0,0.5,,Bonus reduced from 4% to 2% per stack of Resolve.
+Paladin,Skills,Heaven's Fury,Damage vs Debuffed,,,20.0,30.0,%[x],Positive,,10.0,1.5,,Before: Enemies hit by Heaven's Fury take 20%[x] increased damage from Heaven's Fury forever. Now: Enemies hit by Heaven's Fury take 30%[x] increased damage from your Judicator Skills forever.
+Paladin,Skills,Zeal,Lucky Hit Chance,,,3.0,5.0,%,Positive,,2.0,1.6666666666666667,,Lucky Hit Chance increased from 3% to 5%.
+Paladin,Skills,Zeal,Damage,Death or Glory Variant,,60.0,70.0,%,Positive,,10.0,1.1666666666666667,,Damage bonus increased from 60% to 70%.
+Paladin,Oaths,Zealot Oath,Damage,,,35.0,45.0,%,Positive,,10.0,1.2857142857142858,,Damage increased from 35% to 45%.
+Paladin,Unique Items,Red Sermon,Damage,,yes,110.0,150.0,%,Positive,yes,40.0,1.3636363636363635,,Damage bonus increased from 100-120% to 140-160%.
+Paladin,Unique Items,Wreath of Auric Laurels,Damage,,,50.0,65.0,%,Positive,yes,15.0,1.3,,Damage bonus increased from 45-55% to 60-70%.
+Paladin,Unique Items,Sundered Night,Potency,,,180.0,160.0,%,Negative,yes,-20.0,0.8888888888888888,,Aura Potency reduced from 160-200% to 140-180%.
+Paladin,Talisman,Cathan's Dauntless Faith,Critical Strike Damage,,,2.5,3.0,%,Positive,,0.5,1.2,,2-Piece Set Bonus - Critical Strike Damage per stack of Do or Die increased from 2.5% to 3%.
+Paladin,Talisman,Cathan's Iron Conviction,Potency,,,55.0,40.0,%,Negative,,-15.0,0.7272727272727273,,2-Piece Set Bonus - Aura Potency reduced from 55% to 40%.
+Paladin,Talisman,Cathan's Righteous Will,Duration,,,15.0,20.0,s,Positive,,5.0,1.3333333333333333,,5-Piece Set Bonus duration increased from 15 seconds to 20 seconds.
+Paladin,Talisman,Light's Epiphany,Maximum Life,,yes,30.0,45.0,%,Positive,,15.0,1.5,,3-Piece Set Bonus - Maximum Life bonus increased from 30% to 45%.
+Rogue,Skills,Barrage,Damage,Succession Variant,,20.0,30.0,%,Positive,,10.0,1.5,9,Succession Variant - Damage increased from 20% to 30%.
+Rogue,Skills,Penetrating Shot,Damage,,,7.0,4.0,%,Negative,,-3.0,0.5714285714285714,,Ferocity Upgrade damage bonus reduced from 7% to 4%.
+Rogue,Skills,Rapid Fire,Damage,,,7.0,4.0,%,Negative,,-3.0,0.5714285714285714,,Ferocity Upgrade damage bonus reduced from 7% to 4%.
+Rogue,Skills,Rapid Fire,Damage,Breakneck Quiver Variant,,30.0,38.0,%,Positive,,8.0,1.2666666666666666,,Breakneck Quiver Variant’s Rapid Fire damage increased from 30% to 38%.
+Rogue,Skills,Rain of Arrows,Damage,,,10.0,4.0,%,Negative,,-6.0,0.4,,Ferocity Upgrade damage bonus decreased from 10% to 4%.
+Rogue,Unique Items,Orphan Maker,Damage,,,90.0,165.0,%[x],Positive,yes,75.0,1.8333333333333333,,Damage increased from 80-100%[x] to 150-180%[x].
+Rogue,Unique Items,Pitfighter's Gull,Damage,,,17.5,52.5,%[x],Positive,yes,35.0,3.0,,Before: Smoke Grenade bounces and detonates a second time. Smoke Grenade's damage is increased by 15-20%[x] and Duration is increased by 7.5-10%. Now: Smoke Grenade's Duration and Size are increased by 18.7-25.0% and bounces and detonates a second time. Grenade Skills deal 45-60% increased damage.
+Rogue,Unique Items,Pitfighter's Gull,Duration & Area of Effect,,,8.75,21.85,%,Positive,yes,13.100000000000001,2.4971428571428573,,Before: Smoke Grenade bounces and detonates a second time. Smoke Grenade's damage is increased by 15-20%[x] and Duration is increased by 7.5-10%. Now: Smoke Grenade's Duration and Size are increased by 18.7-25.0% and bounces and detonates a second time. Grenade Skills deal 45-60% increased damage.
+Rogue,Unique Items,Skyhunter,Damage,,,90.0,155.0,%[x],Positive,yes,65.0,1.7222222222222223,,Damage increased from 80-100%[x] to 135-175%.
+Rogue,Talisman,Nilfur's Narrow Eye,Duration,,,4.0,8.0,s,Positive,,4.0,2.0,,Vengeance duration increased from 4 seconds to 8 seconds.
+Rogue,Talisman,Spellbound Steel,Maximum Life,,,30.0,40.0,%,Positive,,10.0,1.3333333333333333,,3-Piece Set Bonus increased from 30% to 40%. Before: Automatically drink a free Healing Potion every 4 seconds. Drinking a Healing Potion increases your Maximum Life by 30% for 8 seconds. After: Your Maximum Life is increased by 40% and you heal for 10% of your Maximum Life every second.
+Sorcerer,Skills,Ball Lightning,Duration,Implosion Variant,,2.0,3.0,s,Positive,,1.0,1.5,,Increased Duration from 2 to 3 seconds.
+Sorcerer,Skills,Ball Lightning,Cooldown Speed,Implosion Variant,,12.0,10.0,s,Positive,,-2.0,0.8333333333333334,,Reduced Cooldown from 12 to 10 seconds.
+Sorcerer,Skills,Meteor,Cooldown Speed,,,15.0,10.0,s,Positive,,-5.0,0.6666666666666666,,Reduced cooldown from 15 to 10 seconds.
+Sorcerer,Skills,Hydra,Activation Threshold,,,3.0,2.0,Overpower,Positive,,-1.0,0.6666666666666666,,Lowered the required overpower to gain an extra head from 3 to 2.
+Sorcerer,Skills,Fireball,Projectile Count,Frostball Variant,,3.0,5.0,Ice Spikes,Positive,,2.0,1.6666666666666667,,Ice Spikes increased from 3 to 5.
+Sorcerer,Skills,Firewall,Cooldown Speed,Ring of Fire Variant,,12.0,8.0,s,Positive,,-4.0,0.6666666666666666,,Cooldown decreased from 12 to 8 seconds.
+Sorcerer,Skills,Firewall,Duration,Ring of Fire Variant,,3.5,5.0,s,Positive,,1.5,1.4285714285714286,,Duration increased from 3.5 to 5 seconds.
+Sorcerer,Skills,Firewall,Damage,Ring of Fire Variant,,300.0,100.0,%,Negative,,-200.0,0.3333333333333333,0,Damage reduced from 300% to 100%.
+Sorcerer,Skills,Inferno,Damage,Living Bomb Variant,,106.0,225.0,%,Positive,,119.0,2.1226415094339623,"4,13",Living Bomb Variant - Increased damage by 100%. Living Bomb damage increased from 106% to 225%.
+Sorcerer,Enchantments,Firewall,Lucky Hit Chance,,,25.0,15.0,%,Positive,,-10.0,0.6,,Removed Burning requirement. Lucky Hit Chance reduced from 25% to 15%.
+Sorcerer,Paragon,Elemental Summoner Legendary Node,Duration,,,6.0,10.0,s,Positive,,4.0,1.6666666666666667,,Duration increased from 6 to 10 seconds.
+Sorcerer,Unique Items,Molten Band,Duration,,,4.0,8.0,s,Positive,,4.0,2.0,,Increased bonus from 4 to 8 seconds.
+Sorcerer,Unique Items,Strike of Stormhorn,Damage,,,50.0,87.5,%[x],Positive,yes,37.5,1.75,,Ball Lightning damage increased from 40-60%[x] to 75-100%[x].
+Sorcerer,Unique Items,Strike of Stormhorn,Damage,,,40.0,50.0,%,Positive,,10.0,1.25,,Explosion bonus increased from 40% to 50%.
+Spiritborn,Skills,Stinger,Damage,,,140.0,125.0,%,Negative,,-15.0,0.8928571428571429,"0,1,3",Damage reduced from 140% to 125%.
+Spiritborn,Skills,Stinger,Damage,,,30.0,25.0,%[x],Negative,,-5.0,0.8333333333333334,,Damage Bonus Upgrade reduced from 30%[x] to 25%[x].
+Spiritborn,Skills,Stinger,Damage,,,25.0,20.0,%[x],Negative,,-5.0,0.8,,Weakened Damage Bonus Upgrade reduced from 25%[x] to 20%[x].
+Spiritborn,Skills,Razor Wings,Damage,,,120.0,160.0,%,Positive,,40.0,1.3333333333333333,1,Damage increased from 120% to 160%.
+Spiritborn,Skills,Razor Wings,Damage,,yes,15.0,20.0,%,Positive,,5.0,1.3333333333333333,,Wing Storm damage per Spirit Storm increased from 15% to 20%.
+Spiritborn,Skills,Razor Wings,Duration,,yes,300.0,400.0,%,Positive,,100.0,1.3333333333333333,,Flock of Feathers duration increased from 300% to 400%.
+Spiritborn,Skills,Payback,Damage,,yes,175.0,250.0,%,Positive,,75.0,1.4285714285714286,0,Damage increased from 175% to 250%.
+Spiritborn,Skills,Payback,Damage,Wrath of the Gorilla Variant,yes,325.0,375.0,%,Positive,,50.0,1.1538461538461537,4,Wrath of the Gorilla Variant - Damage increased from 325% to 375%.
+Spiritborn,Skills,Payback,Damage,Insidious Retribution Variant,yes,330.0,400.0,%,Positive,,70.0,1.2121212121212122,,Insidious Retribution Variant - Damage increased from 330% to 400%.
+Spiritborn,Skills,Touch of Death,Damage,,yes,400.0,450.0,%,Positive,,50.0,1.125,,Damage increased from 400% to 450%.
+Spiritborn,Skills,Touch of Death,Damage,Erupting Swarm Variant,yes,125.0,135.0,%,Positive,,10.0,1.08,,Erupting Swarm Variant - Damage increased from 125% to 135%.
+Spiritborn,Skills,Touch of Death,Damage,Touch of Lightning Variant,yes,450.0,550.0,%,Positive,,100.0,1.2222222222222223,,Touch of Lightning Variant - Spirit Storm damage increased from 450% to 550%.
+Spiritborn,Paragon,Swarm of Storms Legendary Node,Damage,,,80.0,100.0,%[x],Positive,,20.0,1.25,,Pestilent Swarm and Spirit Storm damage increased from 80%[x] to 100%[x].
+Spiritborn,Paragon,Swarm of Storms Legendary Node,Damage,,,150.0,200.0,%[x],Positive,,50.0,1.3333333333333333,,Storm Feathers damage increased from 150%[x] to 200%[x].
+Spiritborn,Talisman,Bliss of the Multitude,Damage,,,20.0,15.0,%[x],Negative,,-5.0,0.75,,2-Piece Set Bonus reduced from 20%[x] to 15%[x].
+Spiritborn,Talisman,Bliss of the Multitude,Damage,,,50.0,40.0,%[x],Negative,,-10.0,0.8,,5-Piece Set Bonus reduced from 50%[x] to 40%[x].
+Spiritborn,Talisman,Kwatli's Grace,Damage,,,200.0,225.0,%[x],Positive,,25.0,1.125,,5-Piece Set Bonus increased from 200%[x] to 225%[x].
+Spiritborn,Legendary Aspects,Aspect of Infestation,Poison Conversion,,,90.0,70.0,%,Negative,yes,-20.0,0.7777777777777778,,Percent of damage as Poisoning reduced from 80-100% to 60-80%.
+Spiritborn,Legendary Aspects,Aspect of Wild Claws,Damage per Stack,,,0.7,0.8,%,Positive,yes,0.10000000000000009,1.142857142857143,,"Damage per stack increased from 0.6-0.8% per stack to 0.7-0.9%, and maximum increased from 60-80% to 70-90%."
+Spiritborn,Legendary Aspects,Aspect of Wild Claws,Max Damage Bonus,,,70.0,80.0,%,Positive,yes,10.0,1.1428571428571428,,"Damage per stack increased from 0.6-0.8% per stack to 0.7-0.9%, and maximum increased from 60-80% to 70-90%."
+Spiritborn,Unique Items,Band of the First Breath,Damage,,,55.0,65.0,%[x],Positive,yes,10.0,1.1818181818181819,,Damage bonus increased from 50-60%[x] to 60-70%[x].
+Spiritborn,Unique Items,Harmony of Ebewaka,Damage,,,27.5,22.5,%[x],Negative,yes,-5.0,0.8181818181818182,,Damage bonus reduced from 25-30%[x] to 20-25%[x].
+Spiritborn,Unique Items,Jacinth Shell,Cooldown Speed,,yes,2.0,1.5,s,Negative,,-0.5,0.75,,"Before: Every second, you active Cooldowns each drain 10% Maximum Life from you to reduce their durations by 2 seconds. Now: Each of your active Cooldowns grants 6-9% Damage Reduction, and each second, they drain 10% of your Maximum Vigor from you to reduce their durations by 1.5 seconds."
+Spiritborn,Unique Items,Peacemonger's Signet,Damage,,,17.5,35.0,%[x],Positive,yes,17.5,2.0,,Damage bonus increased from 15-20%[x] to 30-40%[x].
+Spiritborn,Unique Items,Peacemonger's Signet,Armor,,,70.0,90.0,%[+],Positive,yes,20.0,1.2857142857142858,,Armor gain increased from 60-80%[+] to 80-100%[+].
+Warlock,Skills,Tortured Wretch,Resource Cost,Domination Variant,,15.0,10.0,cost,Positive,,-5.0,0.6666666666666666,,Cost Reduced from 15 to 10.
+Warlock,Skills,Tortured Wretch,Damage,Domination Variant,,50.0,100.0,%,Positive,,50.0,2.0,8,Damage Increased from 50% to 100%.
+Warlock,Skills,Rampage,Damage,Abyssal Titan Variant,,192.0,288.0,%,Positive,,96.0,1.5,9,Recast Smash adjusted from 192% (x1.5) -> 288%.
+Warlock,Skills,Rampage,Damage,Abyssal Titan Variant,,64.0,288.0,%,Positive,,224.0,4.5,,Automatic Smashes increased from 64% (x1.5) -> 288%.
+Warlock,Skills,Rampage,Resource Cost,Demonic Smash Variant,yes,10.0,5.0,Dominance,Positive,,-5.0,0.5,,Dominance Cost reduced from 10 to 5.
+Warlock,Skills,Rampage,Resource Cost,Demonic Smash Variant,yes,45.0,35.0,Wrath,Positive,,-10.0,0.7777777777777778,,Wrath Cost reduced from 45 to 35 (via Anathema of the Primes).
+Warlock,Skills,Blazing Scream,Damage,,,130.0,115.0,%,Negative,,-15.0,0.8846153846153846,0,Base damage reduced from 130% to 115%.
+Warlock,Skills,Blazing Scream,Damage,Abyssal Oppression Variant,,227.0,259.0,%,Positive,,32.0,1.1409691629955947,6,Abyssal Oppression Variant - Damage increased from 227% to 259%.
+Warlock,Skills,Umbral Chains,Damage,,,25.0,60.0,%,Positive,,35.0,2.4,7,Periodic Chain Damage increased from 25% to 60%.
+Warlock,Skills,Sigils,Resource Cost,,,48.0,24.0,%,Positive,,-24.0,0.5,,Sigil Life Upgrade costs reduced from 48% to 24%.
+Warlock,Skills,Sigil of Summons,Damage,Summon Succubus Variant,,96.0,144.0,%,Positive,,48.0,1.5,6,Bloodstar Impact Damage increased from 96% to 144%.
+Warlock,Skills,Fiend of Abaddon,Damage,Abyssal Colossus Variant,,455.0,630.0,%,Positive,,175.0,1.3846153846153846,8,Swipe damage increased from 455% to 630%.
+Warlock,Skills,Fiend of Abaddon,Damage,Abyssal Colossus Variant,,700.0,1000.0,%,Positive,,300.0,1.4285714285714286,5,Smash damage increased from 700% to 1000%.
+Warlock,Skills,Apocalypse,Max Stacks,Annihilation Variant,,100.0,200.0,stacks,Positive,,100.0,2.0,,Max Stacks increased from 100 to 200.
+Warlock,Skills,Apocalypse,Damage per Stack,Annihilation Variant,,40.0,15.0,%,Negative,,-25.0,0.375,,Damage bonus per stack decreased from 40% to 15%.
+Warlock,Skills,Apocalypse,Damage,,,25.0,6.66,%,Negative,,-18.34,0.2664,,Damage bonus decreased from 25% to 6.66%.
+Warlock,Skills,Metamorphosis,Damage,,,65.0,95.0,%,Positive,,30.0,1.4615384615384615,3,Base Damage increased from 65% to 95%.
+Warlock,Skills,Metamorphosis,Activation Threshold,,,1200.0,1500.0,Max Life,Negative,,300.0,1.25,,Threshold increased from 1200 to 1500 Maximum Life.
+Warlock,Skills,Command Laalish,Damage,,yes,100.0,300.0,%,Positive,,200.0,3.0,3,Terror Realm Base Damage increased from 100% to 300%.
+Warlock,Skills,Command Laalish,Damage,,yes,300.0,450.0,%,Positive,,150.0,1.5,15,Passive Bite Base Damage increased from 300% to 450%.
+Warlock,Skills,Dark Prison,Damage,Calamity Cage Variant,yes,100.0,35.0,%,Negative,,-65.0,0.35,,Damage per imprisoned enemy reduced from 100% to 35%.
+Warlock,Skills,Profane Sentinel,Damage,,yes,180.0,230.0,%,Positive,,50.0,1.2777777777777777,"0,13",Base Damage increased from 180% to 230%.
+Warlock,Skills,Terror Swarm,Damage,Nightmare Variant,yes,260.0,364.0,%,Positive,,104.0,1.4,10,Nightmare Variant - Damage increased from 260% to 364% per bite.
+Warlock,Soul Shards,Mastermind Shard,Damage per Stack,,,1.75,2.5,%,Positive,,0.75,1.4285714285714286,,Damage Bonus per Dominance increased from 1.75% to 2.50%.
+Warlock,Soul Shards,Ritualist Shard,Resource Generation,,,100.0,50.0,%,Negative,,-50.0,0.5,,Valloch Wrath Regen reduced from 100% to 50%.
+Warlock,Soul Shards,Vanguard Shard,Damage,,,30.0,25.0,%,Negative,,-5.0,0.8333333333333334,,Inferno Fragment - Fire aura damage reduced from 30% of damage done to 25%.
+Warlock,Paragon,Dynamism Legendary Node,Damage,,,2.5,2.0,%,Negative,,-0.5,0.8,,Demonform Damage Bonus decreased from 2.5% to 2%.
+Warlock,Paragon,Demonic Spicules Legendary Node,Max Damage Bonus,,,120.0,110.0,%,Negative,,-10.0,0.9166666666666666,,Maximum Damage bonus decreased from 120% to 110%.
+Warlock,Unique Items,Rictus of Terror,Damage,,,110.0,200.0,%,Positive,yes,90.0,1.8181818181818181,,Before: Command Laalish is now an Ultimate Skill and deals 100-120% increased damage. Now: Command Laalish is now an Ultimate Skill and deals 180-220% increased damage.
+Warlock,Unique Items,Hand of the Worldbreaker,Damage,,,320.0,275.0,%,Negative,yes,-45.0,0.859375,,Damage bonus reduced from 290%-350% to 250-300%.
+Warlock,Unique Items,Eightfold Idol,Damage,,,70.0,65.0,%,Negative,yes,-5.0,0.9285714285714286,,Damage bonus decreased from 60-80% to 55-75%.
+Warlock,Unique Items,The Fecund Seal,Summon Count,,yes,2.0,3.0,Lesser Demons,Positive,,1.0,1.5,,Additional Lesser Demons increased from 2 to 3.
+Warlock,Unique Items,Infernal Homunculus,Damage,,,95.0,87.5,%,Negative,yes,-7.5,0.9210526315789473,,Damage bonus decreased from 80-110% to 75-100%.
+Warlock,Unique Items,Moloch’s Beating Flame,Damage per Stack,,,25.0,17.5,%,Negative,yes,-7.5,0.7,,Damage per empowered Skill reduced from 20-30% to 15-20%.
+Warlock,Unique Items,Seed of Horazon,Damage per Stack,,yes,0.675,0.775,%,Positive,yes,0.09999999999999998,1.1481481481481481,,Damage per Wrath increased from 0.6-0.75% to 0.75-0.8%.

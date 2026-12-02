@@ -1,0 +1,244 @@
+﻿Class,Category,Entity,Scope,Post-PTR change,Patch-note line
+Barbarian,Skills,Double Swing,,yes,Area of swings increased.
+Barbarian,Skills,Double Swing,Slice and Dice Variant,,Removed Cast Speed penalty.
+Barbarian,Skills,War Cry,,,"Added diminishing returns to each rank up, up to a maximum of 15%."
+Barbarian,Skills,War Cry,,,"The Scream Variant - Added diminishing returns per rank, up to double from initial rank."
+Barbarian,Skills,Wrath of the Berserker,,,Deep Impact Variant - Explosions now occur at the target.
+Barbarian,Skills,Rend,Blood Sworn Variant,,Before: Enemies that die while Bleeding from Rend spread 50% of their remaining Bleed onto a random Close enemy. Now: Enemies that die while Bleeding from Rend apply 2 stacks of Rend onto Close enemies.
+Barbarian,Weapon Expertise,One-Handed Axe Expertise,,,Removed Injured requirement from base effect.
+Barbarian,Weapon Expertise,One-Handed Mace Expertise,,,Damage bonus now also affects Bosses.
+Barbarian,Weapon Expertise,One-Handed Mace Expertise,,,Lucky Hit no longer requires hitting a Stunned enemy.
+Barbarian,Weapon Expertise,One-Handed Sword Expertise,,,Lucky Hit no longer requires hitting a Crowd Controlled enemy.
+Barbarian,Legendary Aspects,Limitless Rage Aspect,,,Now only works from Fury generated from Basic Skills.
+Barbarian,Legendary Aspects,Limitless Rage Aspect,,yes,Now properly functions alongside Aspect of Adaptability.
+Barbarian,Unique Items,Hooves of the Mountain God,,,Now works with Frenzy – Throwing.
+Barbarian,Unique Items,Hooves of the Mountain God,,yes,Fury drain has been significantly reduced.
+Barbarian,Talisman,Sescheron's Fury,,,"[DEV NOTE] Developer’s Note: Previously, the Cast Speed penalty only affected Attack Speed bonuses, which didn't have the effect that was originally intended. This change will now affect all Skills regardless of Attack Speed bonuses, resulting in a similar overall attack rate as you approach a 100% Attack Speed bonus."
+Barbarian,Talisman,Sescheron's Fury,,yes,2-Piece Set Bonus
+Druid,Skills,Landslide,,,Resolve Upgrade: Renamed to Overpower.
+Druid,Skills,Landslide,Resolve Upgrade: Renamed to Overpower.,,Before: Landslide grants 1 stack of Resolve when hitting the first enemy. Now: Consume up to 2 stacks of Overpower to gain an additional pillar per Overpower stack consumed.
+Druid,Skills,Earthen Bulwark,Travertine Bulwark Variant,,"Additionally, this ability spawns Tectonic Spikes more frequently, and this frequency scales with attack speed."
+Druid,Skills,Earthen Bulwark,Travertine Bulwark Variant,yes,"Tectonic Spikes gain the Nature Magic and Earth Tags, in addition to any Tags on Earthen Bulwark."
+Druid,Skills,Earthen Bulwark,Travertine Bulwark Variant,,"Before: Earthen Bulwark grants 3 stacks of Resolve. In addition, Earthen Bulwark summons Tectonic Spikes that deal Damage to enemies around you. Now: Extends the Barrier duration by 6 seconds. Earthen Bulwark Summons Tectonic Spikes that deal Damage to enemies around you. Additionally, this ability spawns Tectonic Spikes more frequently, and this frequency scales with attack speed."
+Druid,Skills,Debilitating Roar,Increased Duration Upgrade,,Before: Increase the Duration of Debilitating Roar by 1 second or by 3 seconds if you are Fortified. || Now: Increase the Duration of Debilitating Roar by 0.5 seconds for each Resolve stack.
+Druid,Skills,Debilitating Roar,,yes,Slow Upgrade: Changed to Overpower
+Druid,Skills,Debilitating Roar,Slow Upgrade: Changed to Overpower,yes,Before: Debilitating Roar Slows enemies for 40%. Now: Debilitating Roar grants 2 stacks of Overpower.
+Druid,Skills,Blood Howl,,,"Additional baseline effect added: For every 10% Maximum Life that you overheal, also gain a stack of Ferocity."
+Druid,Skills,Blood Howl,Spirit Howl Upgrade,,"Before: Blood Howl instead restores 1 Spirit for every 1% of Life that would have been healed. || Now: Blood Howl now restores Spirit first, then Heals with the Remainder."
+Druid,Skills,Boulder,,,"Critical Strike Chance Upgrade: Removed Resolve scaling, increased bonus Critical Strike Chance to 12%."
+Druid,Skills,Boulder,,,Dolmen’s Will Variant no longer grants the Core Skill tag.
+Druid,Skills,Boulder,Landslip Variant,yes,"Before: Boulder can now be cast at the target location. Boulder deals 200% bonus damage to the enemy it lands on. || Now: Boulder can now be cast at the target location. Boulder deals 200% bonus damage to the enemy it lands on, but travels half as far."
+Druid,Skills,Grizzly Rage,,,Immunity Upgrade: Increased to 10 seconds of Immunity. This immunity doesn’t refresh itself on reapplication.
+Druid,Skills,Grizzly Rage,,,Unstoppable Upgrade: Increased to 5 seconds of Unstoppable.
+Druid,Skills,Grizzly Rage,Fortify Upgrade,,Before: Grizzly Rage grants 100% Fortify when cast. Now: Grizzly Rage grants 8 stacks of Resolve when cast.
+Druid,Skills,Petrify,,,Base Stun Duration increased to 10 seconds.
+Druid,Skills,Petrify,,,Resolve Upgrade: Renamed to Stopping Power.
+Druid,Skills,Petrify,Resolve Upgrade: Renamed to Stopping Power.,,Before: Petrify grants 4 stacks of Resolve. 1 additional stack of Resolve is granted if an enemy is killed while Petrified. Resolve bonuses from Petrify may exceed the maximum. || Now: Petrify prevents enemies from becoming Unstoppable for 5 seconds.
+Druid,Skills,Petrify,Seismic Shift Variant,yes,Damage will be applied even if the target is already Petrified.
+Druid,Skills,Pulverize,Shockwave Variant,yes,"Tectonic Spikes gain the Nature Magic and Earth Tags, in addition to any Tags on Pulverize."
+Druid,Skills,Wolves,,yes,Now has the Nature Magic Tag.
+Druid,Skills,Poison Creeper,,yes,Now has the Nature Magic Tag.
+Druid,Skills,Ravens,,yes,Now has the Nature Magic Tag.
+Druid,Skills,Cataclysm,Tectonic Spikes Variant,yes,"Tectonic Spikes gain the Nature Magic and Earth Tags, in addition to any Tags on Cataclysm."
+Druid,Spirit Boons,Deer,,,Prickleskin: Changed to Forest Stride
+Druid,Spirit Boons,Deer,Prickleskin: Changed to Forest Stride,,Before: Deal 15% increased damage to enemies for 5 seconds after they attack you. || Now: Gain 25% Dodge Chance and Movement Speed.
+Druid,Spirit Boons,Deer,,,Gift of the Stag
+Druid,Spirit Boons,Deer,Gift of the Stag,,Before: Gain 30 maximum Spirit. You gain 5 Spirit every second. || Now: Gain 100 maximum Spirit.
+Druid,Spirit Boons,Deer,,,"[DEV NOTE] Developer’s Note: The goal is to keep this choice a strong leveling option for druid, while highlighting the difference between Spirit and other classes’ resources."
+Druid,Spirit Boons,Deer,,,Advantageous Beast
+Druid,Spirit Boons,Deer,Advantageous Beast,,Before: Gain 15% Movement Speed and 15% Impairment Reduction. || Now: Gain 25% Deadly Strike Chance and Movement Speed.
+Druid,Spirit Boons,Eagle,,,Scythe Talons: Increased the Lucky Hit bonus to 35%.
+Druid,Spirit Boons,Wolf,,,Pack Leader
+Druid,Spirit Boons,Wolf,,,Energize
+Druid,Spirit Boons,Wolf,Energize,,Before: Lucky Hit: Dealing Damage has up to a 15% chance to restore 15 Spirit. || Now: Lucky Hit: Dealing Damage has up to a 15% chance to restore 15% maximum Spirit.
+Druid,Spirit Boons,Wolf,Pack Leader,,"Before: Lucky Hit: Critical Strikes have up to a 15% chance to reset the Cooldowns of your Companion Skills. Now: After you cast a Skill with a Cooldown, each Companion Skill has a 40% chance to reset its Cooldown."
+Druid,Spirit Boons,Snake,,,Obsidian Slam
+Druid,Spirit Boons,Snake,Obsidian Slam,,Before: Casting an Earth Skill grants 1 stack of Resolve. Gaining or losing Resolve increases the damage Earth Skills deal by 20% for 4 seconds. || Now: Casting an Earth Skill grants 1 stack of Overpower. Earth Skills deal 5% more damage for each stack of Overpower.
+Druid,Spirit Boons,Snake,,,Masochistic
+Druid,Spirit Boons,Snake,Masochistic,,Before: Critical Strikes with Shapeshifting Skills have up to a 30% chance to grant Berserking for 4 seconds. || Now: Berserking increases the damage of your Shapeshifting Skills by 20%.
+Druid,Spirit Boons,Snake,,,Calm Before the Storm
+Druid,Spirit Boons,Snake,Calm Before the Storm,yes,Now - Lucky Hit: Nature Magic Skills have up to a 30% chance to reduce the Cooldown of your Ultimate Skill by 4 seconds.
+Druid,Paragon,Thunderstruck Board: Renamed to Howling Thunder,,,Now affects both Storm and Werewolf Skills.
+Druid,Paragon,Rare Node: Crushing Earth: Renamed to Crushing Weight,,,Before: Your Skills deal more damage to Crowd Controlled enemies. || Now: Your Werebear Skills deal more damage.
+Druid,Paragon,Survival Instincts Legendary Node,,,"Before: While in Werebear form, you deal 45% increased damage, as well as an additional 1% increased damage, up to 25%, for every 1% difference in current Life percent and Fortified Life percent between you and the enemy. || Now: While in Werebear form and for 10 seconds after, you deal 50% increased damage and take 25% decreased Damage."
+Druid,Paragon,Lust for Carnage Legendary Node,,,"Before: Critical Strikes with Werewolf Skills restore 2 Spirit and deal 70% increased damage. || Now: Your Werewolf While in Werewolf form and for 10 seconds after, Skills restore 2 3 Spirit and deal 70% increased damage to Poisoned Enemies."
+Druid,Paragon,Inner Beast Legendary Node,,,"Before: After Shapeshifting, your Spirit costs are reduced by 5% for 10 seconds, up to 45%. If you reach 10 stacks, this bonus resets and reduces the Cooldown of your Ultimate Skill by 5 seconds. || Now: Your Shapeshifting Skills deal 65% more damage. After dealing Damage with a Shapeshifting Skill, your Spirit costs are reduced by 1% for 10 seconds, up to 50%. After your Ultimate goes on Cooldown, this bonus resets and reduces the Cooldown by that many seconds."
+Druid,Paragon,Constricting Tendrils Legendary Node,,,Before: Deal 60% increased damage against Poisoned enemies. || Now: Lucky Hit: Nature Magic and Companion Skills have up to a 40% chance to Immobilize enemies and inflict 750% bonus Poisoning damage over 5 seconds.
+Druid,Paragon,Ancestral Guidance Legendary Node,,,"Before: After spending 75 Spirit, you deal 40% increased damage for 5 seconds. Your Ultimate Skills deal 1% increased damage per Spirit when cast. || Now: After spending 75 Spirit, your next 5 Wrath or Core Skill Casts deal 75% increased Damage."
+Druid,Paragon,Poise Glyph,,yes,"Before: You have a 30% chance when Shapeshifting to gain a Barrier that absorbs 15% of your Maximum Life in damage for 6 seconds. || Now: Whenever you Shapeshift, gain a Barrier that absorbs 20% of your Maximum Life in damage. Each Barrier lasts for 3 seconds."
+Druid,Paragon,Shapeshifter Glyph,,yes,"Before: Shapeshifting increases Critical Strike Chance and Critical Strike Damage by 5% for 4 seconds. || Now: Shapeshifting increases Critical Strike Chance and Critical Strike Damage by 5% for 4 seconds, up to 30%."
+Druid,Paragon,Earthen Devastation Board and Legendary Node,Renamed to Devastation,,Before: Your Earth Skills deal 70% increased Critical Strike Damage. Now: Your Earth and Werebear Skills deal 85% increased Damage to Elites.
+Druid,Paragon,Heightened Malice Legendary Node,,,"Before: While a Poisoned enemy is Nearby, you deal 35% increased damage, plus an additional 5% for each additional Poisoned enemy, up to 4. Now: While Fortified, you deal 35% increased damage, plus an additional 5% for each Nearby enemy, up to 10."
+Druid,Paragon,Dominate Glyph,,yes,Before: Gain 15% increased damage while you have Overpower. Now: Gain 4% increased damage per Overpower stack.
+Druid,Paragon,Keeper Glyph,,yes,Before: You and your companions deal 15% more Non-Physical Damage. Now: Versatile Skills and Skills Cast in their Base Form deal 30% increased damage.
+Druid,Legendary Aspects,Aspect of Human Ingenuity,,,"Increased bonus human damage from 35-50%, to 60-75%."
+Druid,Legendary Aspects,Aspect of the Wildrage,,,Additionally grants Companion Skills +1 charge.
+Druid,Legendary Aspects,Nature’s Reach Aspect,,,Before: Human Skills deal an additional 40-60% bonus damage to distant enemies. This bonus increased by an additional 25% if the target is also Hindered. || Now: Human Skills deal an additional 65-85% damage to distant enemies.
+Druid,Legendary Aspects,Envenomed Aspect,,yes,Before: You gain 20-35% bonus Critical Strike Damage against Poisoned enemies. Companion Skills gain double this bonus. Now: You gain 45-60% bonus Damage against Poisoned enemies. Poisoning an enemy makes them Vulnerable.
+Druid,Unique Items,Insatiable Fury,,,Now allows chaining Trample Casts instead of granting just 1 free cast.
+Druid,Unique Items,Dolmen Stone,,,Also grants Boulder the Core Skill tag and makes it cost 30 Spirit.
+Druid,Unique Items,Storm's Companion,,yes,No longer grants the Nature Magic tag to Wolves by itself. Companion Skills are now classified as Nature Magic Skills by default.
+Druid,Unique Items,Ifeh’s Dire Totem,,yes,Replaced Poison Damage affix with All Damage.
+Druid,Unique Items,Kilt of Blackwing,,yes,Increased the chance of an Unkindness forming.
+Druid,Unique Items,Earthbreaker,,yes,"Tectonic Spikes left behind by Landslide Casts gain the Nature Magic and Earth Tags, in addition to any Tags on Landslide."
+Druid,Talisman,Storm Shepherd,,,2-Piece Set Bonus
+Druid,Talisman,Storm Shepherd,,,5-Piece Set Bonus
+Druid,Talisman,Storm Shepherd,5-Piece Set Bonus,,"Before: Storm Skills deal 100% increased damage and have a 20% chance to Double Cast and a 5% chance to Triple Cast. Double and Triple Casts gain a 350% damage bonus. || Now: Storm Skills Deal 2.5% increased damage per point of Spirit you have when cast, up to 500%."
+Druid,Talisman,Storm Shepherd,2-Piece Set Bonus,,"Before: Storm Skills no longer cost Spirit to cast. Casting a Storm Skill consumes all available Spirit to increase Storm Skill damage by 0.25% per spirit consumed, cumulatively stacking up to 80% for 4 seconds. Now: Storm Skills deal 60% increased damage and have a 20% chance to Double Cast and a 5% chance to Triple Cast."
+Druid,Talisman,Song of the Old Mountain,,,2-Piece Set Bonus
+Druid,Talisman,Song of the Old Mountain,,,5-Piece Set Bonus
+Druid,Talisman,Song of the Old Mountain,5-Piece Set Bonus,yes,Combined Explosion projectiles into one larger blast.
+Druid,Talisman,Red Wolf Moon 5-piece set,,,Description to correctly state that Feral Rage grants Cast Speed rather than Berserking.
+Necromancer,,Blood Orbs,,,Blood Orbs now also heal your Minions for 10% of their Maximum Life.
+Necromancer,Skills,Bone Spear,,,Pierce Damage Bonus
+Necromancer,Skills,Bone Spear,Pierce Damage Bonus,,Renamed to Critical Strike Chance.
+Necromancer,Skills,Bone Spear,Pierce Damage Bonus,,"Before: Bone Spear deals 10% increased damage per enemy pierced, up to 50%[x]. || Now: Bone Spear gains 10%[+] Critical Strike Chance."
+Necromancer,Skills,Sever,,yes,Inexorable Reaper Variant now can teleport you through walls and no longer stops on minor obstructions.
+Necromancer,Book of the Dead,Skirmishers Sacrifice Bonus,,,"Before: Your Critical Strike Chance is increased by 5%[+], but the amount of Skirmishers you can Summon is reduced by 50%. || Now: You gain 5%[+] Critical Strike Chance and 10%[+] Attack Speed, but the amount of Skirmishers you can Summon is reduced by 50%."
+Necromancer,Book of the Dead,Cold Mages Sacrifice Bonus,,,"Before: You deal 20%[x] increased damage to Vulnerable enemies, but the amount of Cold Mages you can Summon is reduced by 50%. || Now: You gain 20% Damage Reduction, but the amount of Cold Mages you can Summon is reduced by 50%."
+Necromancer,Unique Items,The Mortacrux,,,Macabre Skill Rank affix replaced with Core Skill Ranks.
+Necromancer,Unique Items,The Mortacrux,Macabre Skill Rank affix replaced with Core Skill Ranks.,,"Before: When consuming a Corpse, there is a 40-50% chance to also create a decaying Skeletal Simulacrum that seeks enemies but cannot attack. When it dies, it explodes for Shadow damage. This effect is treated as a Macabre Skill. || Now: Every 8 Corpses you consume, your next base Core Skill is an Ultimate version that deals 120-160%[x] increased damage. You passively consume Corpses around you."
+Necromancer,Unique Items,Gospel of the Devotee,,,"When you hit an enemy with a Basic Skill, the bonus damage now applies to all Basic Skills, rather than Basic Skills other than the one you hit with."
+Necromancer,Unique Items,Blood Moon Breeches,,yes,Damage Reduction from Cursed enemies changed to Damage Reduction.
+Necromancer,Unique Items,Blood Moon Breeches,,,Before: You deal 50-60%[x] increased Critical Strike Damage to enemies affected by your Curses. Now: You gain 25-35% Damage Reduction from Cursed enemies.
+Necromancer,Talisman,Radamant's Desecration,,,2-Piece Set Bonus
+Necromancer,Talisman,Radamant's Desecration,2-Piece Set Bonus,yes,Now only creates Corpses on base Ultimate skill casts.
+Necromancer,Talisman,Radamant's Desecration,,,[DEV NOTE] Developer’s Note: Core Skills that become Ultimates via The Mortacrux will not trigger extra Corpses since they are not base Ultimate skills but will still benefit from the other Macabre bonuses from this Talisman Set.
+Paladin,Skills,Fortress,Resolve Damage Bonus Upgrade,,Now only applies to Juggernaut Skills.
+Paladin,Skills,Zenith,Empyrean Edge Variant,,Before: Zenith is now a Mobility Skill that Dashes to Enemies and gains 25%[x] Critical Strike Damage. || Now: Zenith is now a Mobility Skill that Dashes to Enemies and grants you 50%[x] Critical Strike Damage for 8 seconds.
+Paladin,Skills,Heaven's Fury,Duration Upgrade,,"When taking the Final Justice Variant, this Upgrade will now reduce Heaven's Fury's Cooldown by 4 seconds instead of increasing the duration."
+Paladin,Skills,Heaven's Fury,,,"[DEV NOTE] Developer’s Note: Prior to this update, this upgrade did not work at all with the Final Justice Variant. Fixing it to increase the duration of the Final Justice Variant would generally not be a positive upgrade since much of the damage comes from the detonation at the end. This upgrade reducing cooldown instead achieves the same goal of increasing the uptime of the skill."
+Paladin,Skills,Advance,Unhindered Upgrade,,Before: Casting Advance grants you Unhindered for 2 seconds. || Now: Advance deals 15% increased damage and grants your Unhindered for 2 seconds.
+Paladin,Oaths,Zealot Oath,,,Now also grants 15% Damage Reduction while at Maximum Fervor.
+Paladin,Oaths,Zealot Oath,,,"Fortify is now only granted on Zealot Skill Casts, and value increased from 1% of Maximum Life to 5% of Maximum Life."
+Paladin,Legendary Aspects,Aspect of Jacques’ Fervor,,,Before: Each stack of Fervor increases your Critical Strike Damage by 15-20%[x]. || Now: Each stack of Fervor drains 5 Faith per second to increase your damage by 25-30%[x].
+Paladin,Legendary Aspects,Revelator's Aspect,,,"Before: Zealot Skills deal 12.5-32.5% increased damage, doubled while at 3 or more stacks of Fervor. Now: Hitting enemies with Zealot Skills increases the damage they take from you by 1.4-1.8%[x], up to 70-90%[x]."
+Paladin,Unique Items,Arcadia,,,"Before: Rally Fortifies you for 6-8% of your Maximum Life. When you recover 8% of your Maximum Life, gain a charge of Rally. || Now: Rally converts up to 50% of your Fortify into Barrier, and grants 15-25% damage reduction. Rally's Cooldown is reduced by 50%."
+Paladin,Unique Items,March of the Stalwart Soul,,,"Before: Advance deals 60-80% increased damage, gains 3 Skill Ranks, and travels twice as far. || Now: Advance deals 70-100% increased damage, cleaves in an area around you, and travels twice as far."
+Paladin,Talisman,Cathan's Dauntless Faith,,,"5-Piece Set Bonus - If Do or Die is triggered by Advance, the Afterimages will now use Advance rather than Zeal."
+Paladin,Talisman,Cathan's Dauntless Faith,,,"[DEV NOTE] Developer’s Note: These Afterimages use the skill that triggered the Do or Die stack, but previously could only use Zeal, Divine Lance, or Zenith. We are adding Advance to the options for these Afterimages to better support it as a build-around skill."
+Paladin,Talisman,Cathan's Iron Conviction,,yes,5-Piece Set Bonus now also increases your damage by 80%[x].
+Rogue,Skills,Shadow Imbuement,,,"No longer refreshes on reapplication, instead additional applications of Shadow Imbuement now stack to deal additional damage."
+Rogue,Skills,Shadow Imbuement,Dark Dance Variant,,Now also works when using Dash through an enemy.
+Rogue,Skills,Shadow Imbuement,Endemic Variant,yes,Infection Explosions and damage over time can stack.
+Rogue,Skills,Shadow Imbuement,Endemic Variant,,Now also a Cutthroat skill.
+Rogue,Skills,Shadow Imbuement,,,Shadow Play Variant - Expired Infections now explode.
+Rogue,Skills,Shadow Clone,Sentry Variant,,Now also a Trap skill.
+Rogue,Skills,Shadow Clone,Sentry Variant,yes,"Shadow Clone's Sentry attacks now cause enemies to be considered Trapped for 3 seconds, allowing Misericorde to trigger from them."
+Rogue,Skills,Shadow Step,,,Artifice Variant - No longer snaps to a target.
+Rogue,Skills,Dance of Knives,,,Artillery Shrine now triggers at the player's location.
+Rogue,Skills,Rapid Fire,,,Explosive Shot Variant Now benefits with Area of Effect size increase effects.
+Rogue,Skills,Rain of Arrows,,,Flash Flood Variant’s Arrow Storms will now always try to find a Nearby target.
+Rogue,Skills,Grasp of Shadow,,yes,Fixed a bug where you could not summon the Sentry Variant of Shadow Clone when that modifier is selected.
+Rogue,Legendary Items,Aspect of Corruption,,yes,Potency bonus now also applies to Shadow Clones and Shades created with Imitated Imbuement.
+Rogue,Unique Items,Assassin's Stride,,,Split up Shadow Imbuement potency having to require a Mobility skill.
+Rogue,Talisman,Spellbound Steel,3-Piece Set Bonus increased from 30% to 40%.,,After: Your Maximum Life is increased by 40% and you heal for 10% of your Maximum Life every second.
+Sorcerer,Skills,Incinerate,,,Damage Bonus gained from Channeling Incinerate now termed as Intensity.
+Sorcerer,Skills,Incinerate,,,"Before: Channel a beam of fire, dealing 14% damage and an additional 70% Burning damage over 4 seconds. Incinerate's damage increases by 50% every second you channel it, up to 100%. || Now: Channel a beam of fire, dealing 14% damage and an additional 70% Burning damage over 4 seconds. While Channeling, Incinerate builds Intensity every second, increasing its damage dealt by 50%[x] up to 100%[x]. While at maximum Intensity, this bonus persists for 4 seconds after Channeling."
+Sorcerer,Skills,Incinerate,Flamethrower Variant,,Before: Incinerate gains 2 additional beams and deals its Burning damage 50% faster but its range is reduced. || Now: Incinerate gains 2 additional beams and deals its Burning damage 50% faster but its range is reduced. Intensity persists for an additional 1 second.
+Sorcerer,Skills,Incinerate,Disintegration Variant,,Before: Incinerate becomes a Shock Skill that deals Lighting damage. Incinerate's beam no longer penetrates enemies and now deals 140% damage to the first enemy hit and an additional 140% damage distributed among up to 5 enemies around them. || Now: Incinerate becomes a Shock Skill that deals Lighting damage. Incinerate's beam no longer penetrates enemies and now deals 140% damage to the first enemy hit and an additional 140% damage distributed to them and among up to 5 surrounding enemies.
+Sorcerer,Skills,Incinerate,Healing Upgrade,,Renamed to Damage Reduction.
+Sorcerer,Skills,Incinerate,Healing Upgrade,,"Before: Incinerate heals you for 2% of your Maximum Life per enemy hit. || Now: While channeling Incinerate, gain 15% damage reduction. While Injured, Incinerate heals you for 2% of your Maximum Life per enemy hit."
+Sorcerer,Skills,Ball Lightning,Implosion Variant,,Removed Mana Cost.
+Sorcerer,Skills,Familiar,Healing Flames Variant,,Renamed to Lucky Light.
+Sorcerer,Skills,Familiar,Healing Flames Variant,,Before: Casting Familiar Grants 1 stack of Overpower and restores 1% of your maximum life per second while active. || Now: Casting Familiar Grants 1 stack of Overpower. Each active Familiar increases your lucky hit chance from Pyromancy Skills by 1.00%.
+Sorcerer,Skills,Meteor,Overpower Upgrade,,"Before: Meteor's Impact damage now grants 1 stack of Overpower per enemy hit. || Now: Meteor's Impact damage now grants 1 stack of Overpower per enemy hit, up to 2 times."
+Sorcerer,Skills,Flame Shield,Overpower Upgrade,,Before: Flame Shield grants 1 stack of Overpower. || Now: Flame Shield increases your minimum overpower by 1 for 2 seconds.
+Sorcerer,Skills,Inferno,,,Pull Upgrade is now in the base skill. Upgrade changed to 20% increased damage for Inferno.
+Sorcerer,Skills,Teleport,,,Movement Speed Upgrade now also grants Unstoppable.
+Sorcerer,Enchantments,Ice Shards,,,Before: Ice Shards automatically conjure and fly towards Frozen enemies. || Now: Ice Shards now automatically conjure and fly towards Incapacitated enemies.
+Sorcerer,Enchantments,Fire Bolt,,,Before: Dealing Burning damage has a 10% chance to heal for 4% of you Maximum Life and unleash a Fire Bolt at a nearby enemy. || Now: Dealing Damage over Time has a 10% chance to heal for 4% of you Maximum Life and unleash a Fire Bolt at a nearby enemy.
+Sorcerer,Enchantments,Incinerate,,,Before: After Standing Still for 3 seconds summon a serpent that Incinerates enemies for 5 seconds. Now: Dealing Burning Damage 50 times spawns a serpent that Incinerates enemies for 5 seconds. You can only have one Serpent at a time.
+Sorcerer,Legendary Aspects,Scornful Aspect,,,Before: Your Pyromancy Skills deal 40-60% increased damage against Distant or Immobilized enemies. These Bonuses can stack. || Now: Your Pyromancy Skills deal 50-70% increased damage against enemies you have attempted to Pull or Immobilize in the last 5 seconds. These bonuses can stack.
+Sorcerer,Legendary Aspects,Overheating Aspect,,,Before: Slain Burning enemies have a 10% chance to grant Overpower. Your Fire Damage is increased by 15-20%. Now: Your Fire Damage is increased by 15-20%. Lucky Hit: Fire Damage has up to a 15% chance to generate a stack of Overpower.
+Sorcerer,Unique Items,Molten Band,,,Hitting a Boss now grants both bonuses.
+Sorcerer,Unique Items,Flamescar,,,"Before: Incinerate gains one final charge, irradiating the area around you and increasing damage dealt by 200-300% but costing an additional 50 Mana per second. || Now: Incinerate deals 80-100% increased damage. While at maximum Intensity, Incinerate's damage is dealt to surrounding enemies."
+Sorcerer,Unique Items,Flamescar,,yes,Increased the size of Flamescar's Aura by 33%.
+Sorcerer,Unique Items,Emberfury,,,Clarified wording on tooltip.
+Sorcerer,Unique Items,Raiment of the Sea,,,Now also grants 20-25% damage reduction while standing in a blizzard and for 8 seconds after.
+Sorcerer,Unique Items,Fractured Winterglass,,yes,Can now trigger throughout Incinerate's channel instead of only when the cast begins.
+Sorcerer,Talisman,Habaclava's Cauldron,,,5-Piece Set Bonus
+Sorcerer,Talisman,Habaclava's Cauldron,5-Piece Set Bonus,,"Before: You Overheat at maximum Heat, making your Pyromancy Skills free to cast, deal 200% increased damage, and have a 20% chance to inflict area damage. || Now: You Overheat at maximum Heat, granting you 50 Mana Regeneration and making your Pyromancy Skills deal 200% increased damage as well as have a 20% chance to inflict area damage."
+Spiritborn,Skills,Counterattack,,,Cooldown no longer begins until the active effect has finished.
+Spiritborn,Skills,Razor Wings,,,Additional effects added: Casting a Focus Skill restores a Charge. Casting an Ultimate Skill restores all Charges.
+Spiritborn,Skills,Razor Wings,Refund Charges Upgrade,,Renamed to Cooldown Reduction
+Spiritborn,Skills,Razor Wings,Refund Charges Upgrade,,Before: Razor Wings has a 15% chance to regain a Charge when hitting an enemy. Double this chance when you have a Barrier. || Now: Lucky Hit: Razor Wings has up to a 15% chance to reduce one of your active Cooldowns by 1.0 seconds.
+Spiritborn,Skills,Razor Wings,Charge Cooldown Upgrade,,Before: Razor Wings' Cooldown is increased by 40% but it now regains all Charges at once. Now: Razor Wings' Cooldown is reduced by 2 seconds and spends all Charges at once.
+Spiritborn,Paragon,Talon Glyph,,,Legendary bonus now grants Vulnerable damage rather than Lightning Damage.
+Spiritborn,Paragon,Jagged Plume Glyph,,,Legendary bonus now grants Eagle damage rather than Lightning Damage.
+Spiritborn,Unique Items,Loyalty's Mantle,,,Before: While your Spirit Hall choices match: Their bonuses are 100% more potent. Skills of their Base Spirit gain 50-60% Vigor Cost Reduction. Skills of their Base Spirit gain 50-60% Cooldown Reduction. || Now: While your Spirit Hall choices match: Their bonuses are 100% more potent. Skills of their Base Spirit gain 50-60% Vigor Cost Reduction and Cooldown Reduction. Skills of their Base Spirit deal 50-60%[x] increased damage.
+Spiritborn,Unique Items,Protection of the Prime,,,Now has a 2 second grace period after moving before losing the Dodge chance and Damage Reduction.
+Spiritborn,Unique Items,Sunstained War-Crozier,,,Additional effect added: Your Potency Skill gain 1 additional Charge.
+Spiritborn,Unique Items,Jacinth Shell,,yes,Before: Spending Vigor Heals you for 7-10% of your Maximum Life. Now: Each of your active Cooldowns grants 6-9% Damage Reduction.
+Warlock,Skills,Nether Step,,,Increased animation speed.
+Warlock,Skills,Nether Step,,,Portals Variant - Swapped with Extra Charge Upgrade.
+Warlock,Skills,Nether Step,,,New Variant: Perpetual Darkness
+Warlock,Skills,Nether Step,New Variant: Perpetual Darkness,,Nether Step gains 2 extra charges and grants 1 Shadowform every 0.5s while its Movement Speed Bonus is active.
+Warlock,Skills,Nether Step,,,Vacuum Swap Upgrade - Swapped enemies are now additionally Knocked Down and Vulnerable.
+Warlock,Skills,Nether Step,,,Shadow Recall Variant - Now works for Laalish Terror Realm.
+Warlock,Skills,Tortured Wretch,Domination Variant,,Dominated effect now works for Shadow of Harash 5-Piece Set bonus.
+Warlock,Skills,Tortured Wretch,Domination Variant,yes,Boss Stagger increased by 100%.
+Warlock,Skills,Rampage,Abyssal Titan Variant,,Adjusted to show Smash Base Damage instead of bonus modifier %.
+Warlock,Skills,Rampage,Demonic Smash Variant,yes,Leap animation speed increased by 25%.
+Warlock,Skills,Umbral Chains,,yes,No longer moves forward when aiming with a Controller.
+Warlock,Skills,Umbral Chains,,yes,Duration of Chains now increased by Crowd Control Duration bonuses.
+Warlock,Skills,Umbral Chains,,yes,Heavy Harpoon Upgrade now only Knocks Back primary target to Umbral Chain's maximum range.
+Warlock,Skills,Hell Fracture,,,Lava Fissures Variant - Updated to allow fissures to hit targets closer to the center.
+Warlock,Skills,Sigils,,,"Visual FX reduced for other players, coop, and via Reduce Strobing Accessibility setting."
+Warlock,Skills,Sigil of Summons,Summon Succubus Variant,yes,Succubi now strafe targets half as often and for half as long.
+Warlock,Skills,Sigil of Summons,Summon Succubus Variant,yes,Succubi now prioritize attacking Elites and other high priority targets.
+Warlock,Skills,Sigil of Summons,Summon Succubus Variant,yes,Dominated targets now struggle to attack more consistently and thus trigger the Bloodstar debuff damage every 0.5 seconds on themselves.
+Warlock,Skills,Sigil of Summons,,yes,Demons no longer all die off as soon as one dies.
+Warlock,Skills,Tyrant's Grasp,,,Rate of repeated casts is now 33% slower.
+Warlock,Skills,Apocalypse,,yes,Cooldown can no longer be reduced to zero by free cast effects.
+Warlock,Skills,Apocalypse,,,"[DEV NOTE] Developer’s Note: Effects which directly reduce the Active cooldown of skills will still work. As such gaining a free cast will still reset an Active cooldown on Apocalypse, but it will not become infinitely castable thereafter."
+Warlock,Skills,Apocalypse,,,Abyssal Minefield Variant - Adjusted scaling of Damage to not benefit exponentially from Skill Ranks.
+Warlock,Skills,Apocalypse,Survivor Damage Upgrade,,Bonus now stacks up to 12 times per hit with Apocalypse.
+Warlock,Skills,Metamorphosis,,,Basic Attack
+Warlock,Skills,Metamorphosis,Basic Attack,,Now also a Greater Demon Skill.
+Warlock,Skills,Metamorphosis,Basic Attack,,Attack rate increased by 15%.
+Warlock,Skills,Metamorphosis,Damage Scaling Upgrade,,Now only affects Greater Demon Skills.
+Warlock,Skills,Metamorphosis,,yes,Terror Demon Variant - Now has a 36 second Cooldown which starts immediately.
+Warlock,Skills,Command Laalish,,yes,Adjusted HUD timer to show increase to duration from Nether Step Shadow Recall.
+Warlock,Skills,Command Laalish,,yes,Terror Realm Active now also deals damage immediately as Laalish emerges.
+Warlock,Skills,Dark Prison,,yes,Duration now increased by Crowd Control Duration bonuses.
+Warlock,Skills,Doom,,yes,Damage Upgrade - Hex Duration tracking no longer resets when Hex is removed.
+Warlock,Skills,Doom,,yes,Jailer Variant - Duration now increased by Crowd Control Duration bonuses.
+Warlock,Soul Shards,Mastermind Shard,,,Recast skills no longer cost Shadowform.
+Warlock,Soul Shards,Mastermind Shard,,,Command Laalish
+Warlock,Soul Shards,Mastermind Shard,Command Laalish,,Laalish is now a Recast Skill and his Terror Realm can be repositioned while active.
+Warlock,Soul Shards,Mastermind Shard,Command Laalish,,Laalish Terror Realm duration increased by 50%.
+Warlock,Soul Shards,Mastermind Shard,,,Unfathomable Fragment
+Warlock,Soul Shards,Mastermind Shard,Unfathomable Fragment,,"Before: Laalish also Weakens enemies. Laalish deals 100% increased damage and Executes enemies. When Laalish kills an enemy or when an enemy is Executed, the Cooldown of Command Laalish is reduced by 2 seconds. || Now: Laalish now Weakens and Executes enemies. Laalish passively increases your Maximum Shadowform by 4. Additionally, your Non-Recast Abyss Skills deal 20% increased damage and no longer break Shadowform Stealth at the cost of 1 Shadowform stack per cast."
+Warlock,Soul Shards,Mastermind Shard,,,"[DEV NOTE] Developer’s Note: Shadowform is capped at a maximum of 14, matching the UI counter."
+Warlock,Soul Shards,Mastermind Shard,,,Blasphemous Fragment
+Warlock,Soul Shards,Mastermind Shard,Blasphemous Fragment,,Before: Recast Skills Hex enemies on hit and increase the damage they take from your Abyss Demonology Skills by 20%. || Now: Recast Skills Hex enemies on hit and have 20% reduced Resource Costs and Cooldowns. Your Abyss Summon Skills deal 35% increased damage to Hexed enemies.
+Warlock,Soul Shards,Mastermind Shard,,,Subjugation fragment
+Warlock,Soul Shards,Mastermind Shard,Subjugation fragment,,No longer excludes Laalish.
+Warlock,Soul Shards,Ritualist Shard,,,Abyssal Fragment
+Warlock,Soul Shards,Ritualist Shard,Abyssal Fragment,,"Before: Hex stacks up to a maximum of 4. When a target gains stacks, 25% of the Occult Abyss Skill damage dealt to the target echoes after 4 seconds and removes all stacks of Hex. Command Valloch also causes Occult Abyss Skills to apply 1 additional stack of Hex to enemies while you've siphoned its power. || Now: Hex stacks up to a maximum of 4. When a target gains 4 stacks, 25% of the Occult Abyss Skill damage dealt to the target echoes after 4 seconds and removes all stacks of Hex. Command Valloch now causes Hexed enemies to take 100% of the Occult Abyss Skill damage instantly and killing en"
+Warlock,Soul Shards,Ritualist Shard,Abyssal Fragment,yes,No longer triggers Cooldown Reduction from demon kills.
+Warlock,Soul Shards,Ritualist Shard,,,Twisted Fragment
+Warlock,Soul Shards,Ritualist Shard,Twisted Fragment,,Occult Hellfire Skill Hex damage now increased by your Hex Stack Damage Bonuses.
+Warlock,Soul Shards,Vanguard Shard,,,Inferno Fragment - Fire aura damage reduced from 30% of damage done to 25%.
+Warlock,Paragon,Overmind Legendary Node,,,"Before: Abyss Skills deal 45% increased damage to Crowd Controlled enemies and 65% increased damage to Elites. || Now: Abyss Skills deal 120% increased damage to Crowd Controlled enemies, increased by 100% against Elites. Hitting Elite enemies with Abyss Skills generates 0.3 Dominance."
+Warlock,Legendary Aspects,Bane-Link Aspect,,yes,"Now applies Vulnerable to Hexed enemies when you Attempt to apply Slow, such as against Bosses or Unstoppable Monsters."
+Warlock,Unique Items,Rictus of Terror,,yes,Fragment potency no longer increased by Mythic scaling.
+Warlock,Unique Items,Rictus of Terror,,,Before: Command Laalish's Terror Realm lasts 50% longer and while within your Abyss Skill casts do not break Shadowform Stealth. Now: You gain the effects of the Unfathomable Fragment for free with 100% increased Potency.
+Warlock,Unique Items,Footfalls of the Waning World,,,Updated to be able to cancel the Abyss Walk Variant early when triggered via Evade.
+Warlock,Unique Items,Scourge of Duriel,,,Now additionally makes Umbral Chains a Greater Demonology Skill.
+Warlock,Unique Items,Litany of Sable,,,Now casts a full Dread Claws when an effect grants more than one stack at once.
+Warlock,Unique Items,Hellbrand Signet,,,Before: Sigil of Chaos gains the Diabolic Rebuke Variant for free and deals [100 - 130]%[x] increased damage. || Now: Sigil of Chaos gains the Diabolic Rebuke Variant for free and you always gain the benefits of being within Sigil of Chaos. Enemies hit by Sigil of Chaos take 60-75% increased Occult Skill damage for 10 seconds.
+Warlock,Unique Items,The Hemat Stone,,,Ritualist Potency now rolls 77-154%.
+Warlock,Unique Items,The Fecund Seal,,,Now additionally makes Sigil of Summons and Occult Skill.
+Warlock,Unique Items,The Fecund Seal,,,[DEV NOTE] Developer’s Note: The extra Lesser Demons are now seen as additive to the total demons the Sigil can summon and thus the entire amount of demons can be summoned from within the Sigil or from kills outside of it using the Unique's mechanic.
+Warlock,Unique Items,Elegy,,,Reworked to only increase the Mini Skull damage for the Channeled Variants.
+Warlock,Unique Items,Elegy,,yes,Mini skulls now also spawn twice as quickly for the other Variants.
+Warlock,Unique Items,Hand of the Worldbreaker,,,Damage bonus reduced from 290%-350% to 250-300%.
+Warlock,Unique Items,Hand of the Worldbreaker,,,Updated to work better with Sigils of Chaos created by the Rite of the Nameless Set.
+Warlock,Unique Items,Hand of the Worldbreaker,,,Adjusted tooltip to clarify you need to be within the Sigil of Chaos to gain the bonus.
+Warlock,Unique Items,Eye of Baal,,,All damage bonus now rolls from 8-10% per stack (40-50% max).
+Warlock,Unique Items,Morlu Fleshward,,,Life Limit now rolls from 60-75%.
+Warlock,Unique Items,Moloch’s Beating Flame,,,"[DEV NOTE] Developer’s Note: This is intended to be self-multiplicative due to the randomness of Volatility empowerment; however, we are reducing its value to account for improved tools for maintaining Volatility."
+Warlock,Unique Items,Scepter of the Three,,yes,Bonus Ultimate damage is no longer removed when Laalish is present as an Ultimate via Rictus of Terror.
+Warlock,Unique Items,Gauntlets of Sheol,,yes,Sacrificed demon explosion damage now scales with the primary attack damage of the Fiend of Abaddon Variants.

@@ -1,0 +1,13 @@
+/json/base/meta/Power/Barbarian_*.pow.json
+/json/base/meta/Power/Druid_*.pow.json
+/json/base/meta/Power/Necromancer_*.pow.json
+/json/base/meta/Power/Paladin_*.pow.json
+/json/base/meta/Power/Rogue_*.pow.json
+/json/base/meta/Power/Sorcerer_*.pow.json
+/json/base/meta/Power/Spiritborn_*.pow.json
+/json/base/meta/Power/Warlock_*.pow.json
+/json/base/meta/Power/X1_*.pow.json
+/json/base/meta/Power/S1*_*.pow.json
+/json/base/meta/Power/SystemsTuningGlobals.pow.json
+/json/base/meta/GameBalance/PowerFormulaTables.gam.json
+/json/enUS_Text/meta/StringList/Power_*.stl.json

@@ -1,0 +1,5 @@
+*.xlsx binary
+*.png binary
+*.zip binary
+*.tsv text eol=lf
+*.csv text eol=lf

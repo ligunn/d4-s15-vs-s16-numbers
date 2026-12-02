@@ -1,0 +1,794 @@
+[
+{
+"class": "Sorcerer",
+"key": "Sorcerer_Spark"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_Fireball"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_IceShards"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_ChainLightning"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_FlameShield"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_FrostNova"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_FireBolt"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_ChargedBolt"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_FrostBolt"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_IceArmor"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_Firewall"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_Blizzard"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_Incinerate"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_ArcLash"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_Meteor"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_IceBlades"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_Hydra"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_BallLightning"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_Teleport"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_LightningSpear"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_FrozenOrb"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_Inferno"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_DeepFreeze"
+},
+{
+"class": "Sorcerer",
+"key": "Sorcerer_UnstableCurrents"
+},
+{
+"class": "Sorcerer",
+"key": "X1_Sorcerer_Familiar"
+},
+{
+"class": "Druid",
+"key": "Druid_Earthspike_Instant"
+},
+{
+"class": "Druid",
+"key": "Druid_landslide"
+},
+{
+"class": "Druid",
+"key": "Druid_Pulverize"
+},
+{
+"class": "Druid",
+"key": "Druid_EarthenBulwark"
+},
+{
+"class": "Druid",
+"key": "Druid_DebilitatingRoar"
+},
+{
+"class": "Druid",
+"key": "Druid_Claw"
+},
+{
+"class": "Druid",
+"key": "Druid_StormStrike"
+},
+{
+"class": "Druid",
+"key": "Druid_Tornado"
+},
+{
+"class": "Druid",
+"key": "Druid_LightningStorm"
+},
+{
+"class": "Druid",
+"key": "Druid_Trample"
+},
+{
+"class": "Druid",
+"key": "Druid_Hurricane"
+},
+{
+"class": "Druid",
+"key": "Druid_WindShear"
+},
+{
+"class": "Druid",
+"key": "Druid_Boulder"
+},
+{
+"class": "Druid",
+"key": "Druid_Maul"
+},
+{
+"class": "Druid",
+"key": "Druid_Ravens"
+},
+{
+"class": "Druid",
+"key": "Druid_VineCreeper"
+},
+{
+"class": "Druid",
+"key": "Druid_WolfPack"
+},
+{
+"class": "Druid",
+"key": "Druid_CycloneArmor"
+},
+{
+"class": "Druid",
+"key": "Druid_BloodHowl"
+},
+{
+"class": "Druid",
+"key": "Druid_Rabies"
+},
+{
+"class": "Druid",
+"key": "Druid_Cataclysm"
+},
+{
+"class": "Druid",
+"key": "Druid_GrizzlyRage"
+},
+{
+"class": "Druid",
+"key": "Druid_Lacerate"
+},
+{
+"class": "Druid",
+"key": "Druid_Petrify"
+},
+{
+"class": "Druid",
+"key": "Druid_Shred_NEW"
+},
+{
+"class": "Druid",
+"key": "Druid_StoneBurst"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_Bash"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_HammeroftheAncients"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_Rend"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_DoubleSwing"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_GroundStomp"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_RallyingCry"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_Maim"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_Frenzy"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_LungingStrike"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_Upheaval"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_IronSkin"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_Kick"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_WarCry"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_Leap"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_Charge"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_SteelGrasp"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_DeathBlow"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_Whirlwind"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_ChallengingShout"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_Rupture"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_WrathoftheBerserker"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_IronMaelstrom"
+},
+{
+"class": "Barbarian",
+"key": "Barbarian_CalloftheAncients"
+},
+{
+"class": "Barbarian",
+"key": "X1_Barbarian_WeaponThrow"
+},
+{
+"class": "Rogue",
+"key": "Rogue_Heartseeker"
+},
+{
+"class": "Rogue",
+"key": "Rogue_RapidFire"
+},
+{
+"class": "Rogue",
+"key": "Rogue_Flurry"
+},
+{
+"class": "Rogue",
+"key": "Rogue_Barrage"
+},
+{
+"class": "Rogue",
+"key": "Rogue_SmokeBomb"
+},
+{
+"class": "Rogue",
+"key": "Rogue_Caltrops"
+},
+{
+"class": "Rogue",
+"key": "Rogue_Puncture"
+},
+{
+"class": "Rogue",
+"key": "Rogue_InvigoratingStrike"
+},
+{
+"class": "Rogue",
+"key": "Rogue_TwistingBlades"
+},
+{
+"class": "Rogue",
+"key": "Rogue_PoisonImbue"
+},
+{
+"class": "Rogue",
+"key": "Rogue_ColdImbue"
+},
+{
+"class": "Rogue",
+"key": "Rogue_PenetratingShot"
+},
+{
+"class": "Rogue",
+"key": "Rogue_ForcefulArrow"
+},
+{
+"class": "Rogue",
+"key": "Rogue_ShadowImbue"
+},
+{
+"class": "Rogue",
+"key": "Rogue_DarkShroud"
+},
+{
+"class": "Rogue",
+"key": "Rogue_Dash"
+},
+{
+"class": "Rogue",
+"key": "Rogue_ShadowStep"
+},
+{
+"class": "Rogue",
+"key": "Rogue_BladeShift"
+},
+{
+"class": "Rogue",
+"key": "Rogue_PoisonTrap"
+},
+{
+"class": "Rogue",
+"key": "Rogue_RainofArrows"
+},
+{
+"class": "Rogue",
+"key": "Rogue_DeathTrap"
+},
+{
+"class": "Rogue",
+"key": "Rogue_ShadowClone"
+},
+{
+"class": "Rogue",
+"key": "Rogue_Stealth"
+},
+{
+"class": "Rogue",
+"key": "Rogue_DanceOfKnives"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_BoneSplinters"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_BoneSpear"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_Blight"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_Sever"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_Decompose"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_Decrepify"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_BloodMist"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_BoneSpirit"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_BloodSurge"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_Reap"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_BonePrison"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_Golem"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_CorpseExplosion"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_IronMaiden"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_CorpseTendrils"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_Hemorrhage"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_ArmyoftheDead"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_BoneStorm"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_BloodLance"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_BloodWave"
+},
+{
+"class": "Necromancer",
+"key": "X1_Necromancer_Ultimate4"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_SkeletonMage"
+},
+{
+"class": "Necromancer",
+"key": "Necromancer_SkeletonWarrior"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Gorilla_Basic"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Eagle_Basic"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Jaguar_Basic"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Centipede_Basic"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Gorilla_Core"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Eagle_Core"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Jaguar_Core"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Centipede_Core"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Gorilla_Potency"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Eagle_Potency1"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Jaguar_Potency"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Centipede_Potency"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Gorilla_Defensive1"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Gorilla_Defensive2"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Jaguar_Defensive"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Centipede_Defensive"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Eagle_Focus"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Eagle_Focus2"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Jaguar_Focus"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Centipede_Focus"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Gorilla_Ultimate"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Eagle_Ultimate"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Jaguar_Ultimate"
+},
+{
+"class": "Spiritborn",
+"key": "Spiritborn_Centipede_Ultimate"
+},
+{
+"class": "Paladin",
+"key": "Paladin_BlessedShield"
+},
+{
+"class": "Paladin",
+"key": "Paladin_ShieldBash"
+},
+{
+"class": "Paladin",
+"key": "Paladin_Punish"
+},
+{
+"class": "Paladin",
+"key": "Paladin_SpearOfTheHeavens"
+},
+{
+"class": "Paladin",
+"key": "Paladin_BlessedHammer"
+},
+{
+"class": "Paladin",
+"key": "Paladin_ShieldCharge_Channel_Short"
+},
+{
+"class": "Paladin",
+"key": "Paladin_Impale"
+},
+{
+"class": "Paladin",
+"key": "Paladin_PreTrailZeal"
+},
+{
+"class": "Paladin",
+"key": "Paladin_Advance_lunge"
+},
+{
+"class": "Paladin",
+"key": "Paladin_StormBolt"
+},
+{
+"class": "Paladin",
+"key": "Paladin_LanceDive_OLD"
+},
+{
+"class": "Paladin",
+"key": "Paladin_Defensive_Aura"
+},
+{
+"class": "Paladin",
+"key": "Paladin_Offensive_Aura"
+},
+{
+"class": "Paladin",
+"key": "Paladin_Condemn"
+},
+{
+"class": "Paladin",
+"key": "Paladin_Smite_FalconPunch_Recast_1"
+},
+{
+"class": "Paladin",
+"key": "Paladin_Purify"
+},
+{
+"class": "Paladin",
+"key": "Paladin_Consecration"
+},
+{
+"class": "Paladin",
+"key": "Paladin_Brandish"
+},
+{
+"class": "Paladin",
+"key": "Paladin_HolyShock_Aura"
+},
+{
+"class": "Paladin",
+"key": "Paladin_HeavensFury"
+},
+{
+"class": "Paladin",
+"key": "Paladin_Disciple_of_Justice"
+},
+{
+"class": "Paladin",
+"key": "Paladin_Fortress"
+},
+{
+"class": "Paladin",
+"key": "Paladin_Sacrifice"
+},
+{
+"class": "Paladin",
+"key": "Paladin_Trinity"
+},
+{
+"class": "Warlock",
+"key": "Warlock_Summon_Lunatic"
+},
+{
+"class": "Warlock",
+"key": "Warlock_BrimstoneOrb"
+},
+{
+"class": "Warlock",
+"key": "Warlock_HexCast"
+},
+{
+"class": "Warlock",
+"key": "Warlock_TailWhip"
+},
+{
+"class": "Warlock",
+"key": "Warlock_DemonicBombard"
+},
+{
+"class": "Warlock",
+"key": "Warlock_Fissure"
+},
+{
+"class": "Warlock",
+"key": "Warlock_ChainLash"
+},
+{
+"class": "Warlock",
+"key": "Warlock_BurningSkull"
+},
+{
+"class": "Warlock",
+"key": "Warlock_ShadowShred"
+},
+{
+"class": "Warlock",
+"key": "Warlock_Demon_Wall"
+},
+{
+"class": "Warlock",
+"key": "Warlock_DemonDefender"
+},
+{
+"class": "Warlock",
+"key": "Warlock_ChainTotem"
+},
+{
+"class": "Warlock",
+"key": "Warlock_WraithStep"
+},
+{
+"class": "Warlock",
+"key": "Warlock_DemonicSlash"
+},
+{
+"class": "Warlock",
+"key": "Warlock_Demonic_Breath"
+},
+{
+"class": "Warlock",
+"key": "Warlock_DemonicGrasp"
+},
+{
+"class": "Warlock",
+"key": "Warlock_Demonic_Drain"
+},
+{
+"class": "Warlock",
+"key": "Warlock_SigilOfSummons"
+},
+{
+"class": "Warlock",
+"key": "Warlock_SigilOfFlames"
+},
+{
+"class": "Warlock",
+"key": "Warlock_SigilOfShadows"
+},
+{
+"class": "Warlock",
+"key": "Warlock_UltimateDemon"
+},
+{
+"class": "Warlock",
+"key": "Warlock_Doombringer"
+},
+{
+"class": "Warlock",
+"key": "Warlock_HellStorm"
+},
+{
+"class": "Warlock",
+"key": "Warlock_ArchDemon"
+},
+{
+"class": "Warlock",
+"key": "Warlock_Command_Legion_Demon"
+},
+{
+"class": "Warlock",
+"key": "Warlock_Command_Vanguard_Demon"
+},
+{
+"class": "Warlock",
+"key": "Warlock_Command_Mastermind_Demon"
+},
+{
+"class": "Warlock",
+"key": "Warlock_Command_Ritualist_Demon"
+}
+]

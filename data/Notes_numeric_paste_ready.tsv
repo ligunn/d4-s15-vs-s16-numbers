@@ -1,0 +1,177 @@
+Class	Category	Entity	Scope	Skill Variant	Post-PTR change	S15	S16	Unit	Positive or Negative change	Range (midpoint)	Δ	×	Linked to skill payload	Patch-note line
+Barbarian	Skills	Frenzy	Proc Chance	Throwing Variant		30	50	%	Positive		=H2-G2	=IF(G2=0,"",H2/G2)		Throwing Variant - Increased Iron Shrapnel chance from 30% to 50%.
+Barbarian	Skills	Frenzy	Proc Chance	Raging Variant		75	100	%	Positive		=H3-G3	=IF(G3=0,"",H3/G3)		Raging Variant - Increased fiery explosion chance from Lucky Hit from 75% to 100%, and explosion now triggers on the target instead of player.
+Barbarian	Skills	Double Swing	Damage			75	150	%	Positive		=H4-G4	=IF(G4=0,"",H4/G4)	0	Damage increased from 75% to 150% per swing.
+Barbarian	Skills	Double Swing	Damage	Flurry Variant	yes	75	113	%	Positive		=H5-G5	=IF(G5=0,"",H5/G5)		Flurry Variant - Increased damage from 75% to 113%.
+Barbarian	Skills	Double Swing	Damage	Twister Variant	yes	75	113	%	Positive		=H6-G6	=IF(G6=0,"",H6/G6)		Twister Variant - Increased damage from 75% to 113%.
+Barbarian	Skills	Double Swing	Area of Effect	Slice and Dice Variant	yes	200	100	%	Negative		=H7-G7	=IF(G7=0,"",H7/G7)		Reduced area of effect from 200% to 100%.
+Barbarian	Skills	War Cry	Damage	Mighty Roar Variant		10	20	%	Positive		=H8-G8	=IF(G8=0,"",H8/G8)		Mighty Roar Variant - Increased from 10% to 20%.
+Barbarian	Skills	Charge	Damage	Battering Ram Variant		252	126	%	Negative		=H9-G9	=IF(G9=0,"",H9/G9)	12	Battering Ram Variant - Burning damage decreased from 252% to 126%.
+Barbarian	Paragon	Ambidextrous Glyph	Damage			8	15	%[x]	Positive		=H10-G10	=IF(G10=0,"",H10/G10)		Damage increased from 8%[x] to 15%[x].
+Barbarian	Legendary Aspects	Limitless Rage Aspect	Damage			0.175	0.625	%[x]	Positive	yes	=H11-G11	=IF(G11=0,"",H11/G11)		Increased damage bonus from 0.15-0.2%[x] to 0.5-0.75%[x].
+Barbarian	Legendary Aspects	Aspect of Incendiary Fissures	Damage			50	100	%[x]	Positive	yes	=H12-G12	=IF(G12=0,"",H12/G12)		Damage increased from 40-60%[x] to 80-120%[x].
+Barbarian	Talisman	Sescheron's Fury	Cast Speed		yes	50	25	%	Positive		=H13-G13	=IF(G13=0,"",H13/G13)		Cast Speed penalty reduced from 50% to 25%.
+Barbarian	Talisman	Sescheron's Fury	Damage		yes	120	80	%	Negative		=H14-G14	=IF(G14=0,"",H14/G14)		Damage bonus reduced from 120% to 80%.
+Barbarian	Talisman	Sescheron's Fury	Maximum Life			30	40	%	Positive		=H15-G15	=IF(G15=0,"",H15/G15)		3-Piece Set Bonus increased from 30% to 40%.
+Barbarian	Talisman	Sescheron's Fury	Damage		yes	600	500	%	Negative		=H16-G16	=IF(G16=0,"",H16/G16)		5-Piece Set Bonus: Damage bonus reduced from 600% to 500%.
+Druid	Skills	Landslide	Resource Cost		yes	30	25	Spirit	Positive		=H17-G17	=IF(G17=0,"",H17/G17)		Spirit Cost reduced from 30 to 25.
+Druid	Skills	Boulder	Lucky Hit Chance		yes	4	7	%	Positive		=H18-G18	=IF(G18=0,"",H18/G18)		Lucky Hit Chance increased from 4% to 7%.
+Druid	Skills	Boulder	Damage		yes	60	120	%	Positive		=H19-G19	=IF(G19=0,"",H19/G19)	0,12,10,1,2	Base Damage increased from 60% to 120%.
+Druid	Skills	Grizzly Rage	Cooldown Speed		yes	120	100	s	Positive		=H20-G20	=IF(G20=0,"",H20/G20)		Cooldown reduced from 120 Seconds to 100 Seconds.
+Druid	Skills	Claw	Proc Chance	Lightning Variant	yes	20	50	%	Positive		=H21-G21	=IF(G21=0,"",H21/G21)		Increased the Chance to spawn Dancing Bolts from 20% to 50%.
+Druid	Skills	Pulverize	Damage		yes	175	250	%	Positive		=H22-G22	=IF(G22=0,"",H22/G22)	0	Increased Base Damage from 175% to 250%.
+Druid	Skills	Pulverize	Damage	Shockwave Variant	yes	210	300	%	Positive		=H23-G23	=IF(G23=0,"",H23/G23)	1	Damage increased from 210% to 300%.
+Druid	Skills	Pulverize	Damage	Mega Bear Punch Variant	yes	455	650	%	Positive		=H24-G24	=IF(G24=0,"",H24/G24)	7,13	Mega Bear Punch Variant: Increased Damage from 455% to 650%. Slightly increased size of punch.
+Druid	Skills	Trample	Damage		yes	75	150	%	Positive		=H25-G25	=IF(G25=0,"",H25/G25)	0,17,10	Base Damage Increased from 75% to 150%.
+Druid	Skills	Trample	Damage	Trampled Earth Variant	yes	120	240	%	Positive		=H26-G26	=IF(G26=0,"",H26/G26)	13	Trampled Earth Variant: Damage increased from 120% to 240%.
+Druid	Skills	Lacerate	Damage		yes	600	900	%	Positive		=H27-G27	=IF(G27=0,"",H27/G27)	1	Damage increased from 600% to 900%.
+Druid	Paragon	Untamed Legendary Node	Damage			20	25	%	Positive		=H28-G28	=IF(G28=0,"",H28/G28)		Increased damage per Companion skill from 20% to 25%.
+Druid	Paragon	Bane Glyph	Proc Chance		yes	15	20	%	Positive		=H29-G29	=IF(G29=0,"",H29/G29)		Chance to deal double damage increased from 15% to 20%.
+Druid	Paragon	Earth and Sky Glyph	Damage		yes	18	20	%	Positive		=H30-G30	=IF(G30=0,"",H30/G30)		Damage increased from 18% to 20%.
+Druid	Paragon	Electrocution Glyph	Damage vs Debuffed		yes	20	35	%	Positive		=H31-G31	=IF(G31=0,"",H31/G31)		Damage to enemies damaged by Dancing Bolts increased from 20% to 35%.
+Druid	Paragon	Fang and Claw Glyph	Damage		yes	15	20	%	Positive		=H32-G32	=IF(G32=0,"",H32/G32)		Damage increased from 15% to 20%.
+Druid	Paragon	Human Glyph	Damage & Damage Reduction		yes	12	20	%	Positive		=H33-G33	=IF(G33=0,"",H33/G33)		Damage and Damage Reduction increased from 12% to 20%.
+Druid	Paragon	Spirit Glyph	Damage per Stack		yes	3	5	%	Positive		=H34-G34	=IF(G34=0,"",H34/G34)		Increased damage bonus from 3% to 5%, and the maximum bonus from 12% to 20%.
+Druid	Paragon	Spirit Glyph	Max Damage Bonus		yes	12	20	%	Positive		=H35-G35	=IF(G35=0,"",H35/G35)		Increased damage bonus from 3% to 5%, and the maximum bonus from 12% to 20%.
+Druid	Paragon	Tectonic Glyph	Damage vs Crowd Controlled		yes	15	35	%	Positive		=H36-G36	=IF(G36=0,"",H36/G36)		Increased damage to Crowd Controlled enemies from 15% to 35%.
+Druid	Legendary Aspects	Aspect of the Stampede	Damage			25	45	%	Positive	yes	=H37-G37	=IF(G37=0,"",H37/G37)		Increased the bonus companion damage from 15-35% to 35-55%.
+Druid	Legendary Aspects	Aspect of Human Ingenuity	Damage			42.5	67.5	%	Positive	yes	=H38-G38	=IF(G38=0,"",H38/G38)		Increased bonus human damage from 35-50%, to 60-75%.
+Druid	Legendary Aspects	Aspect of the Followed Path	Damage		yes	50	70	%	Positive	yes	=H39-G39	=IF(G39=0,"",H39/G39)		Increased damage from base shapeshift form from 45-55% to 65-75%.
+Druid	Unique Items	Insatiable Fury	Duration		yes	2	5	s	Positive		=H40-G40	=IF(G40=0,"",H40/G40)		Increased the time allowed between Tramples from 2 seconds to 5 seconds.
+Druid	Talisman	Song of the Old Mountain	Activation Threshold		yes	4	3	stacks	Positive		=H41-G41	=IF(G41=0,"",H41/G41)		Decreased the Fossilize stacks required to Petrify from 4 to 3.
+Druid	Talisman	Song of the Old Mountain	Damage per Stack		yes	15	20	%	Positive		=H42-G42	=IF(G42=0,"",H42/G42)		Increased the Damage Bonus per Fossilize stack from 15% to 20%.
+Druid	Talisman	Song of the Old Mountain	Duration		yes	3	5	s	Positive		=H43-G43	=IF(G43=0,"",H43/G43)		Increased the duration of Petrify from 3 to 5 seconds.
+Druid	Talisman	Song of the Old Mountain	Damage			200	300	%	Positive		=H44-G44	=IF(G44=0,"",H44/G44)		Explosion damage increased from 200% to 300%.
+Necromancer	General	Blood Orbs	Healing			15	10	%	Negative		=H45-G45	=IF(G45=0,"",H45/G45)		Healing reduced from 15% to 10% of Maximum Life.
+Necromancer	Skills	Bone Spear	Damage			160	175	%	Positive		=H46-G46	=IF(G46=0,"",H46/G46)	0,5	Damage increased from 160% to 175%.
+Necromancer	Skills	Blood Lance	Damage			160	175	%	Positive		=H47-G47	=IF(G47=0,"",H47/G47)	0,5,1,2	Damage increased from 160% to 175%.
+Necromancer	Skills	Blood Surge	Damage			125	140	%	Positive		=H48-G48	=IF(G48=0,"",H48/G48)	0,7	Nova damage increased from 125% to 140%.
+Necromancer	Skills	Blood Surge	Damage	You and What Army Variant	yes	20	40	%	Positive		=H49-G49	=IF(G49=0,"",H49/G49)	1,3	You and What Army Variant damage increased from 20% to 40%.
+Necromancer	Skills	Blood Surge	Damage	Bloodbath Variant	yes	140	160	%	Positive		=H50-G50	=IF(G50=0,"",H50/G50)		Bloodbath Variant damage increased from 140% to 160%.
+Necromancer	Skills	Sever	Damage			100	120	%	Positive		=H51-G51	=IF(G51=0,"",H51/G51)	0	Scythe attack damage increased from 100% to 120%.
+Necromancer	Skills	Decrepify	Healing	Life Tap Variant		10	5	%	Negative		=H52-G52	=IF(G52=0,"",H52/G52)		Life Tap Variant - Healing reduced from 10% to 5% of Maximum Life.
+Necromancer	Skills	Skeleton Warriors	Healing			2	1	%	Negative		=H53-G53	=IF(G53=0,"",H53/G53)		Healing Upgrade - Healing reduced from 2% to 1% of Maximum Life.
+Necromancer	Skills	Blood Wave	Damage			30	20	%[x]	Negative		=H54-G54	=IF(G54=0,"",H54/G54)		Damage Bonus Upgrade reduced from 30%[x] to 20%[x].
+Necromancer	Book of the Dead	Defenders Warriors Sacrifice Bonus	Resistance			40	100	%[+]	Positive		=H55-G55	=IF(G55=0,"",H55/G55)		Resistance gain increased from 40%[+] to 100%[+].
+Necromancer	Book of the Dead	Reapers Warriors Sacrifice Bonus	Damage			15	40	%[x]	Positive		=H56-G56	=IF(G56=0,"",H56/G56)		Before: You deal 15%[x] increased damage, but the amount of Reapers you can Summon is reduced by 50%. Now: Your Core Skills deal 40%[x] increased damage, but the amount of Reapers you can Summon is reduced by 50%.
+Necromancer	Book of the Dead	Shadow Mages Sacrifice Bonus	Max Resource			20	40	Essence	Positive		=H57-G57	=IF(G57=0,"",H57/G57)		Maximum Essence increased from 20 to 40.
+Necromancer	Book of the Dead	Shadow Mages Upgrade 2	Barrier		yes	3	2	%	Negative		=H58-G58	=IF(G58=0,"",H58/G58)		Barrier amount per attack reduced from 3% to 2%.
+Necromancer	Book of the Dead	Bone Mages Sacrifice Bonus	Damage			20	40	%[x]	Positive		=H59-G59	=IF(G59=0,"",H59/G59)		Damage bonus increased from 20%[x] to 40%[x].
+Necromancer	Book of the Dead	Blood Golem Upgrade 1	Healing			30	15	%	Positive		=H60-G60	=IF(G60=0,"",H60/G60)		Amount of health drained from friendly Minions reduced from 30% to 15% of their Maximum Life.
+Necromancer	Book of the Dead	Blood Golem Upgrade 1	Range			5	10	m	Positive		=H61-G61	=IF(G61=0,"",H61/G61)		Range at which it can drain from friendly Minions increased from 5 to 10 meters.
+Necromancer	Book of the Dead	Blood Golem Sacrifice Bonus	Maximum Life		yes	20	40	%	Positive		=H62-G62	=IF(G62=0,"",H62/G62)		Maximum Life increased from 20% to 40%.
+Necromancer	Paragon	Flesh Eater Legendary Node	Damage			60	70	%	Positive		=H63-G63	=IF(G63=0,"",H63/G63)		Damage bonus increased from 60% to 70%.
+Necromancer	Paragon	Scent of Death Legendary Node	Damage			45	60	%	Positive		=H64-G64	=IF(G64=0,"",H64/G64)		Damage bonus increased from 45% to 60%.
+Necromancer	Paragon	Bone Graft Legendary Node	Damage			60	70	%	Positive		=H65-G65	=IF(G65=0,"",H65/G65)		Damage bonus increased from 60% to 70%.
+Necromancer	Paragon	Wither Legendary Node	Proc Chance			20	25	%	Positive		=H66-G66	=IF(G66=0,"",H66/G66)		Chance for increased damage increased from 20% to 25%.
+Necromancer	Paragon	Frailty Legendary Node	Damage			60	70	%	Positive		=H67-G67	=IF(G67=0,"",H67/G67)		Damage bonus increased from 60% to 70%.
+Necromancer	Legendary Aspects	Aspect of Death's Defense	Maximum Life		yes	25	40	%	Positive	yes	=H68-G68	=IF(G68=0,"",H68/G68)		Maximum Life increased from 20-30% to 30-50%.
+Necromancer	Legendary Aspects	Aspect of the Great Feast	Damage		yes	45	90	%[x]	Positive	yes	=H69-G69	=IF(G69=0,"",H69/G69)		Damage increased from 35-55%[x] to 70-110%[x].
+Necromancer	Legendary Aspects	Aspect of Hardened Bones	Damage Reduction		yes	20	30	%	Positive	yes	=H70-G70	=IF(G70=0,"",H70/G70)		Damage reduction increased from 15-25% to 25-35%.
+Necromancer	Legendary Aspects	Sacrificial Aspect	Unspecified Bonus		yes	65	85	%	Positive	yes	=H71-G71	=IF(G71=0,"",H71/G71)		Bonus increased from 50-80% to 70-100%.
+Necromancer	Unique Items	Gospel of the Devotee	Damage			35	45	%[x]	Positive	yes	=H72-G72	=IF(G72=0,"",H72/G72)		Damage bonus increased from 30-40%[x] to 40-50%[x].
+Necromancer	Unique Items	Blood Moon Breeches	Proc Chance			8.5	5	%	Negative	yes	=H73-G73	=IF(G73=0,"",H73/G73)		Before: Your Summons have a 7-10% chance to randomly inflict Decrepify or Iron Maiden when they deal damage. Now: Your Summons have a 5% chance to inflict Decrepify or Iron Maiden randomly when they deal damage.
+Necromancer	Unique Items	Cruor's Embrace	Damage		yes	90	130	%	Positive	yes	=H74-G74	=IF(G74=0,"",H74/G74)		Damage increased from 80-100% to 120-140%.
+Necromancer	Unique Items	Deathless Visage	Critical Strike Damage		yes	65	90	%[x]	Positive	yes	=H75-G75	=IF(G75=0,"",H75/G75)		Bone Spear Critical Strike Damage increased from 60-70%[x] to 80-100%[x].
+Necromancer	Unique Items	Mutilator Plate	Damage		yes	85	110	%[x]	Positive	yes	=H76-G76	=IF(G76=0,"",H76/G76)		Blood Lance damage increased from 80-90%[x] to 100-120%[x].
+Necromancer	Talisman	Radamant's Desecration	Damage		yes	50	70	%[x]	Positive		=H77-G77	=IF(G77=0,"",H77/G77)		Damage increased from 50%[x] to 70%[x].
+Necromancer	Talisman	Radamant's Desecration	Damage Reduction			15	30	%	Positive		=H78-G78	=IF(G78=0,"",H78/G78)		3-Piece Set Bonus - Damage reduction increased from 15% to 30%.
+Necromancer	Talisman	Peace of the Black Shroud	Damage			75	90	%	Positive		=H79-G79	=IF(G79=0,"",H79/G79)		2-Piece Set Bonus - Damage increased from 75% to 90%.
+Necromancer	Talisman	Peace of the Black Shroud	Damage			175	200	%	Positive		=H80-G80	=IF(G80=0,"",H80/G80)		5-Piece Set Bonus - Damage increased from 175% to 200%.
+Paladin	Skills	Fortress	Damage per Stack			4	2	%	Negative		=H81-G81	=IF(G81=0,"",H81/G81)		Bonus reduced from 4% to 2% per stack of Resolve.
+Paladin	Skills	Heaven's Fury	Damage vs Debuffed			20	30	%[x]	Positive		=H82-G82	=IF(G82=0,"",H82/G82)		Before: Enemies hit by Heaven's Fury take 20%[x] increased damage from Heaven's Fury forever. Now: Enemies hit by Heaven's Fury take 30%[x] increased damage from your Judicator Skills forever.
+Paladin	Skills	Zeal	Lucky Hit Chance			3	5	%	Positive		=H83-G83	=IF(G83=0,"",H83/G83)		Lucky Hit Chance increased from 3% to 5%.
+Paladin	Skills	Zeal	Damage	Death or Glory Variant		60	70	%	Positive		=H84-G84	=IF(G84=0,"",H84/G84)		Damage bonus increased from 60% to 70%.
+Paladin	Oaths	Zealot Oath	Damage			35	45	%	Positive		=H85-G85	=IF(G85=0,"",H85/G85)		Damage increased from 35% to 45%.
+Paladin	Unique Items	Red Sermon	Damage		yes	110	150	%	Positive	yes	=H86-G86	=IF(G86=0,"",H86/G86)		Damage bonus increased from 100-120% to 140-160%.
+Paladin	Unique Items	Wreath of Auric Laurels	Damage			50	65	%	Positive	yes	=H87-G87	=IF(G87=0,"",H87/G87)		Damage bonus increased from 45-55% to 60-70%.
+Paladin	Unique Items	Sundered Night	Potency			180	160	%	Negative	yes	=H88-G88	=IF(G88=0,"",H88/G88)		Aura Potency reduced from 160-200% to 140-180%.
+Paladin	Talisman	Cathan's Dauntless Faith	Critical Strike Damage			2.5	3	%	Positive		=H89-G89	=IF(G89=0,"",H89/G89)		2-Piece Set Bonus - Critical Strike Damage per stack of Do or Die increased from 2.5% to 3%.
+Paladin	Talisman	Cathan's Iron Conviction	Potency			55	40	%	Negative		=H90-G90	=IF(G90=0,"",H90/G90)		2-Piece Set Bonus - Aura Potency reduced from 55% to 40%.
+Paladin	Talisman	Cathan's Righteous Will	Duration			15	20	s	Positive		=H91-G91	=IF(G91=0,"",H91/G91)		5-Piece Set Bonus duration increased from 15 seconds to 20 seconds.
+Paladin	Talisman	Light's Epiphany	Maximum Life		yes	30	45	%	Positive		=H92-G92	=IF(G92=0,"",H92/G92)		3-Piece Set Bonus - Maximum Life bonus increased from 30% to 45%.
+Rogue	Skills	Barrage	Damage	Succession Variant		20	30	%	Positive		=H93-G93	=IF(G93=0,"",H93/G93)	9	Succession Variant - Damage increased from 20% to 30%.
+Rogue	Skills	Penetrating Shot	Damage			7	4	%	Negative		=H94-G94	=IF(G94=0,"",H94/G94)		Ferocity Upgrade damage bonus reduced from 7% to 4%.
+Rogue	Skills	Rapid Fire	Damage			7	4	%	Negative		=H95-G95	=IF(G95=0,"",H95/G95)		Ferocity Upgrade damage bonus reduced from 7% to 4%.
+Rogue	Skills	Rapid Fire	Damage	Breakneck Quiver Variant		30	38	%	Positive		=H96-G96	=IF(G96=0,"",H96/G96)		Breakneck Quiver Variant’s Rapid Fire damage increased from 30% to 38%.
+Rogue	Skills	Rain of Arrows	Damage			10	4	%	Negative		=H97-G97	=IF(G97=0,"",H97/G97)		Ferocity Upgrade damage bonus decreased from 10% to 4%.
+Rogue	Unique Items	Orphan Maker	Damage			90	165	%[x]	Positive	yes	=H98-G98	=IF(G98=0,"",H98/G98)		Damage increased from 80-100%[x] to 150-180%[x].
+Rogue	Unique Items	Pitfighter's Gull	Damage			17.5	52.5	%[x]	Positive	yes	=H99-G99	=IF(G99=0,"",H99/G99)		Before: Smoke Grenade bounces and detonates a second time. Smoke Grenade's damage is increased by 15-20%[x] and Duration is increased by 7.5-10%. Now: Smoke Grenade's Duration and Size are increased by 18.7-25.0% and bounces and detonates a second time. Grenade Skills deal 45-60% increased damage.
+Rogue	Unique Items	Pitfighter's Gull	Duration & Area of Effect			8.75	21.85	%	Positive	yes	=H100-G100	=IF(G100=0,"",H100/G100)		Before: Smoke Grenade bounces and detonates a second time. Smoke Grenade's damage is increased by 15-20%[x] and Duration is increased by 7.5-10%. Now: Smoke Grenade's Duration and Size are increased by 18.7-25.0% and bounces and detonates a second time. Grenade Skills deal 45-60% increased damage.
+Rogue	Unique Items	Skyhunter	Damage			90	155	%[x]	Positive	yes	=H101-G101	=IF(G101=0,"",H101/G101)		Damage increased from 80-100%[x] to 135-175%.
+Rogue	Talisman	Nilfur's Narrow Eye	Duration			4	8	s	Positive		=H102-G102	=IF(G102=0,"",H102/G102)		Vengeance duration increased from 4 seconds to 8 seconds.
+Rogue	Talisman	Spellbound Steel	Maximum Life			30	40	%	Positive		=H103-G103	=IF(G103=0,"",H103/G103)		3-Piece Set Bonus increased from 30% to 40%. Before: Automatically drink a free Healing Potion every 4 seconds. Drinking a Healing Potion increases your Maximum Life by 30% for 8 seconds. After: Your Maximum Life is increased by 40% and you heal for 10% of your Maximum Life every second.
+Sorcerer	Skills	Ball Lightning	Duration	Implosion Variant		2	3	s	Positive		=H104-G104	=IF(G104=0,"",H104/G104)		Increased Duration from 2 to 3 seconds.
+Sorcerer	Skills	Ball Lightning	Cooldown Speed	Implosion Variant		12	10	s	Positive		=H105-G105	=IF(G105=0,"",H105/G105)		Reduced Cooldown from 12 to 10 seconds.
+Sorcerer	Skills	Meteor	Cooldown Speed			15	10	s	Positive		=H106-G106	=IF(G106=0,"",H106/G106)		Reduced cooldown from 15 to 10 seconds.
+Sorcerer	Skills	Hydra	Activation Threshold			3	2	Overpower	Positive		=H107-G107	=IF(G107=0,"",H107/G107)		Lowered the required overpower to gain an extra head from 3 to 2.
+Sorcerer	Skills	Fireball	Projectile Count	Frostball Variant		3	5	Ice Spikes	Positive		=H108-G108	=IF(G108=0,"",H108/G108)		Ice Spikes increased from 3 to 5.
+Sorcerer	Skills	Firewall	Cooldown Speed	Ring of Fire Variant		12	8	s	Positive		=H109-G109	=IF(G109=0,"",H109/G109)		Cooldown decreased from 12 to 8 seconds.
+Sorcerer	Skills	Firewall	Duration	Ring of Fire Variant		3.5	5	s	Positive		=H110-G110	=IF(G110=0,"",H110/G110)		Duration increased from 3.5 to 5 seconds.
+Sorcerer	Skills	Firewall	Damage	Ring of Fire Variant		300	100	%	Negative		=H111-G111	=IF(G111=0,"",H111/G111)	0	Damage reduced from 300% to 100%.
+Sorcerer	Skills	Inferno	Damage	Living Bomb Variant		106	225	%	Positive		=H112-G112	=IF(G112=0,"",H112/G112)	4,13	Living Bomb Variant - Increased damage by 100%. Living Bomb damage increased from 106% to 225%.
+Sorcerer	Enchantments	Firewall	Lucky Hit Chance			25	15	%	Positive		=H113-G113	=IF(G113=0,"",H113/G113)		Removed Burning requirement. Lucky Hit Chance reduced from 25% to 15%.
+Sorcerer	Paragon	Elemental Summoner Legendary Node	Duration			6	10	s	Positive		=H114-G114	=IF(G114=0,"",H114/G114)		Duration increased from 6 to 10 seconds.
+Sorcerer	Unique Items	Molten Band	Duration			4	8	s	Positive		=H115-G115	=IF(G115=0,"",H115/G115)		Increased bonus from 4 to 8 seconds.
+Sorcerer	Unique Items	Strike of Stormhorn	Damage			50	87.5	%[x]	Positive	yes	=H116-G116	=IF(G116=0,"",H116/G116)		Ball Lightning damage increased from 40-60%[x] to 75-100%[x].
+Sorcerer	Unique Items	Strike of Stormhorn	Damage			40	50	%	Positive		=H117-G117	=IF(G117=0,"",H117/G117)		Explosion bonus increased from 40% to 50%.
+Spiritborn	Skills	Stinger	Damage			140	125	%	Negative		=H118-G118	=IF(G118=0,"",H118/G118)	0,1,3	Damage reduced from 140% to 125%.
+Spiritborn	Skills	Stinger	Damage			30	25	%[x]	Negative		=H119-G119	=IF(G119=0,"",H119/G119)		Damage Bonus Upgrade reduced from 30%[x] to 25%[x].
+Spiritborn	Skills	Stinger	Damage			25	20	%[x]	Negative		=H120-G120	=IF(G120=0,"",H120/G120)		Weakened Damage Bonus Upgrade reduced from 25%[x] to 20%[x].
+Spiritborn	Skills	Razor Wings	Damage			120	160	%	Positive		=H121-G121	=IF(G121=0,"",H121/G121)	1	Damage increased from 120% to 160%.
+Spiritborn	Skills	Razor Wings	Damage		yes	15	20	%	Positive		=H122-G122	=IF(G122=0,"",H122/G122)		Wing Storm damage per Spirit Storm increased from 15% to 20%.
+Spiritborn	Skills	Razor Wings	Duration		yes	300	400	%	Positive		=H123-G123	=IF(G123=0,"",H123/G123)		Flock of Feathers duration increased from 300% to 400%.
+Spiritborn	Skills	Payback	Damage		yes	175	250	%	Positive		=H124-G124	=IF(G124=0,"",H124/G124)	0	Damage increased from 175% to 250%.
+Spiritborn	Skills	Payback	Damage	Wrath of the Gorilla Variant	yes	325	375	%	Positive		=H125-G125	=IF(G125=0,"",H125/G125)	4	Wrath of the Gorilla Variant - Damage increased from 325% to 375%.
+Spiritborn	Skills	Payback	Damage	Insidious Retribution Variant	yes	330	400	%	Positive		=H126-G126	=IF(G126=0,"",H126/G126)		Insidious Retribution Variant - Damage increased from 330% to 400%.
+Spiritborn	Skills	Touch of Death	Damage		yes	400	450	%	Positive		=H127-G127	=IF(G127=0,"",H127/G127)		Damage increased from 400% to 450%.
+Spiritborn	Skills	Touch of Death	Damage	Erupting Swarm Variant	yes	125	135	%	Positive		=H128-G128	=IF(G128=0,"",H128/G128)		Erupting Swarm Variant - Damage increased from 125% to 135%.
+Spiritborn	Skills	Touch of Death	Damage	Touch of Lightning Variant	yes	450	550	%	Positive		=H129-G129	=IF(G129=0,"",H129/G129)		Touch of Lightning Variant - Spirit Storm damage increased from 450% to 550%.
+Spiritborn	Paragon	Swarm of Storms Legendary Node	Damage			80	100	%[x]	Positive		=H130-G130	=IF(G130=0,"",H130/G130)		Pestilent Swarm and Spirit Storm damage increased from 80%[x] to 100%[x].
+Spiritborn	Paragon	Swarm of Storms Legendary Node	Damage			150	200	%[x]	Positive		=H131-G131	=IF(G131=0,"",H131/G131)		Storm Feathers damage increased from 150%[x] to 200%[x].
+Spiritborn	Talisman	Bliss of the Multitude	Damage			20	15	%[x]	Negative		=H132-G132	=IF(G132=0,"",H132/G132)		2-Piece Set Bonus reduced from 20%[x] to 15%[x].
+Spiritborn	Talisman	Bliss of the Multitude	Damage			50	40	%[x]	Negative		=H133-G133	=IF(G133=0,"",H133/G133)		5-Piece Set Bonus reduced from 50%[x] to 40%[x].
+Spiritborn	Talisman	Kwatli's Grace	Damage			200	225	%[x]	Positive		=H134-G134	=IF(G134=0,"",H134/G134)		5-Piece Set Bonus increased from 200%[x] to 225%[x].
+Spiritborn	Legendary Aspects	Aspect of Infestation	Poison Conversion			90	70	%	Negative	yes	=H135-G135	=IF(G135=0,"",H135/G135)		Percent of damage as Poisoning reduced from 80-100% to 60-80%.
+Spiritborn	Legendary Aspects	Aspect of Wild Claws	Damage per Stack			0.7	0.8	%	Positive	yes	=H136-G136	=IF(G136=0,"",H136/G136)		Damage per stack increased from 0.6-0.8% per stack to 0.7-0.9%, and maximum increased from 60-80% to 70-90%.
+Spiritborn	Legendary Aspects	Aspect of Wild Claws	Max Damage Bonus			70	80	%	Positive	yes	=H137-G137	=IF(G137=0,"",H137/G137)		Damage per stack increased from 0.6-0.8% per stack to 0.7-0.9%, and maximum increased from 60-80% to 70-90%.
+Spiritborn	Unique Items	Band of the First Breath	Damage			55	65	%[x]	Positive	yes	=H138-G138	=IF(G138=0,"",H138/G138)		Damage bonus increased from 50-60%[x] to 60-70%[x].
+Spiritborn	Unique Items	Harmony of Ebewaka	Damage			27.5	22.5	%[x]	Negative	yes	=H139-G139	=IF(G139=0,"",H139/G139)		Damage bonus reduced from 25-30%[x] to 20-25%[x].
+Spiritborn	Unique Items	Jacinth Shell	Cooldown Speed		yes	2	1.5	s	Negative		=H140-G140	=IF(G140=0,"",H140/G140)		Before: Every second, you active Cooldowns each drain 10% Maximum Life from you to reduce their durations by 2 seconds. Now: Each of your active Cooldowns grants 6-9% Damage Reduction, and each second, they drain 10% of your Maximum Vigor from you to reduce their durations by 1.5 seconds.
+Spiritborn	Unique Items	Peacemonger's Signet	Damage			17.5	35	%[x]	Positive	yes	=H141-G141	=IF(G141=0,"",H141/G141)		Damage bonus increased from 15-20%[x] to 30-40%[x].
+Spiritborn	Unique Items	Peacemonger's Signet	Armor			70	90	%[+]	Positive	yes	=H142-G142	=IF(G142=0,"",H142/G142)		Armor gain increased from 60-80%[+] to 80-100%[+].
+Warlock	Skills	Tortured Wretch	Resource Cost	Domination Variant		15	10	cost	Positive		=H143-G143	=IF(G143=0,"",H143/G143)		Cost Reduced from 15 to 10.
+Warlock	Skills	Tortured Wretch	Damage	Domination Variant		50	100	%	Positive		=H144-G144	=IF(G144=0,"",H144/G144)	8	Damage Increased from 50% to 100%.
+Warlock	Skills	Rampage	Damage	Abyssal Titan Variant		192	288	%	Positive		=H145-G145	=IF(G145=0,"",H145/G145)	9	Recast Smash adjusted from 192% (x1.5) -> 288%.
+Warlock	Skills	Rampage	Damage	Abyssal Titan Variant		64	288	%	Positive		=H146-G146	=IF(G146=0,"",H146/G146)		Automatic Smashes increased from 64% (x1.5) -> 288%.
+Warlock	Skills	Rampage	Resource Cost	Demonic Smash Variant	yes	10	5	Dominance	Positive		=H147-G147	=IF(G147=0,"",H147/G147)		Dominance Cost reduced from 10 to 5.
+Warlock	Skills	Rampage	Resource Cost	Demonic Smash Variant	yes	45	35	Wrath	Positive		=H148-G148	=IF(G148=0,"",H148/G148)		Wrath Cost reduced from 45 to 35 (via Anathema of the Primes).
+Warlock	Skills	Blazing Scream	Damage			130	115	%	Negative		=H149-G149	=IF(G149=0,"",H149/G149)	0	Base damage reduced from 130% to 115%.
+Warlock	Skills	Blazing Scream	Damage	Abyssal Oppression Variant		227	259	%	Positive		=H150-G150	=IF(G150=0,"",H150/G150)	6	Abyssal Oppression Variant - Damage increased from 227% to 259%.
+Warlock	Skills	Umbral Chains	Damage			25	60	%	Positive		=H151-G151	=IF(G151=0,"",H151/G151)	7	Periodic Chain Damage increased from 25% to 60%.
+Warlock	Skills	Sigils	Resource Cost			48	24	%	Positive		=H152-G152	=IF(G152=0,"",H152/G152)		Sigil Life Upgrade costs reduced from 48% to 24%.
+Warlock	Skills	Sigil of Summons	Damage	Summon Succubus Variant		96	144	%	Positive		=H153-G153	=IF(G153=0,"",H153/G153)	6	Bloodstar Impact Damage increased from 96% to 144%.
+Warlock	Skills	Fiend of Abaddon	Damage	Abyssal Colossus Variant		455	630	%	Positive		=H154-G154	=IF(G154=0,"",H154/G154)	8	Swipe damage increased from 455% to 630%.
+Warlock	Skills	Fiend of Abaddon	Damage	Abyssal Colossus Variant		700	1000	%	Positive		=H155-G155	=IF(G155=0,"",H155/G155)	5	Smash damage increased from 700% to 1000%.
+Warlock	Skills	Apocalypse	Max Stacks	Annihilation Variant		100	200	stacks	Positive		=H156-G156	=IF(G156=0,"",H156/G156)		Max Stacks increased from 100 to 200.
+Warlock	Skills	Apocalypse	Damage per Stack	Annihilation Variant		40	15	%	Negative		=H157-G157	=IF(G157=0,"",H157/G157)		Damage bonus per stack decreased from 40% to 15%.
+Warlock	Skills	Apocalypse	Damage			25	6.66	%	Negative		=H158-G158	=IF(G158=0,"",H158/G158)		Damage bonus decreased from 25% to 6.66%.
+Warlock	Skills	Metamorphosis	Damage			65	95	%	Positive		=H159-G159	=IF(G159=0,"",H159/G159)	3	Base Damage increased from 65% to 95%.
+Warlock	Skills	Metamorphosis	Activation Threshold			1200	1500	Max Life	Negative		=H160-G160	=IF(G160=0,"",H160/G160)		Threshold increased from 1200 to 1500 Maximum Life.
+Warlock	Skills	Command Laalish	Damage		yes	100	300	%	Positive		=H161-G161	=IF(G161=0,"",H161/G161)	3	Terror Realm Base Damage increased from 100% to 300%.
+Warlock	Skills	Command Laalish	Damage		yes	300	450	%	Positive		=H162-G162	=IF(G162=0,"",H162/G162)	15	Passive Bite Base Damage increased from 300% to 450%.
+Warlock	Skills	Dark Prison	Damage	Calamity Cage Variant	yes	100	35	%	Negative		=H163-G163	=IF(G163=0,"",H163/G163)		Damage per imprisoned enemy reduced from 100% to 35%.
+Warlock	Skills	Profane Sentinel	Damage		yes	180	230	%	Positive		=H164-G164	=IF(G164=0,"",H164/G164)	0,13	Base Damage increased from 180% to 230%.
+Warlock	Skills	Terror Swarm	Damage	Nightmare Variant	yes	260	364	%	Positive		=H165-G165	=IF(G165=0,"",H165/G165)	10	Nightmare Variant - Damage increased from 260% to 364% per bite.
+Warlock	Soul Shards	Mastermind Shard	Damage per Stack			1.75	2.5	%	Positive		=H166-G166	=IF(G166=0,"",H166/G166)		Damage Bonus per Dominance increased from 1.75% to 2.50%.
+Warlock	Soul Shards	Ritualist Shard	Resource Generation			100	50	%	Negative		=H167-G167	=IF(G167=0,"",H167/G167)		Valloch Wrath Regen reduced from 100% to 50%.
+Warlock	Soul Shards	Vanguard Shard	Damage			30	25	%	Negative		=H168-G168	=IF(G168=0,"",H168/G168)		Inferno Fragment - Fire aura damage reduced from 30% of damage done to 25%.
+Warlock	Paragon	Dynamism Legendary Node	Damage			2.5	2	%	Negative		=H169-G169	=IF(G169=0,"",H169/G169)		Demonform Damage Bonus decreased from 2.5% to 2%.
+Warlock	Paragon	Demonic Spicules Legendary Node	Max Damage Bonus			120	110	%	Negative		=H170-G170	=IF(G170=0,"",H170/G170)		Maximum Damage bonus decreased from 120% to 110%.
+Warlock	Unique Items	Rictus of Terror	Damage			110	200	%	Positive	yes	=H171-G171	=IF(G171=0,"",H171/G171)		Before: Command Laalish is now an Ultimate Skill and deals 100-120% increased damage. Now: Command Laalish is now an Ultimate Skill and deals 180-220% increased damage.
+Warlock	Unique Items	Hand of the Worldbreaker	Damage			320	275	%	Negative	yes	=H172-G172	=IF(G172=0,"",H172/G172)		Damage bonus reduced from 290%-350% to 250-300%.
+Warlock	Unique Items	Eightfold Idol	Damage			70	65	%	Negative	yes	=H173-G173	=IF(G173=0,"",H173/G173)		Damage bonus decreased from 60-80% to 55-75%.
+Warlock	Unique Items	The Fecund Seal	Summon Count		yes	2	3	Lesser Demons	Positive		=H174-G174	=IF(G174=0,"",H174/G174)		Additional Lesser Demons increased from 2 to 3.
+Warlock	Unique Items	Infernal Homunculus	Damage			95	87.5	%	Negative	yes	=H175-G175	=IF(G175=0,"",H175/G175)		Damage bonus decreased from 80-110% to 75-100%.
+Warlock	Unique Items	Moloch’s Beating Flame	Damage per Stack			25	17.5	%	Negative	yes	=H176-G176	=IF(G176=0,"",H176/G176)		Damage per empowered Skill reduced from 20-30% to 15-20%.
+Warlock	Unique Items	Seed of Horazon	Damage per Stack		yes	0.675	0.775	%	Positive	yes	=H177-G177	=IF(G177=0,"",H177/G177)		Damage per Wrath increased from 0.6-0.75% to 0.75-0.8%.
