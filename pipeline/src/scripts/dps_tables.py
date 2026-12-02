@@ -50,7 +50,7 @@ INPUTS = [  # name, label, default, note
     ("CDR", "Cooldown Reduction (%)", 0.0, "Applied to cooldowns and charge recharge times."),
     ("RCR", "Resource Cost Reduction (%)", 0.0, "Applied to Spirit costs (and Spirit drain of auras)."),
     ("Regen", "Spirit regeneration per second", 0.0, "From all sources outside skills. 0 = Spirit comes only from Basic skills."),
-    ("Rank", "Skill rank (1-%d)" % MAX_RANK, 15, "15 = max from skill points; 16+ needs +Ranks (see D4_S16_skill_ranks.xlsx)."),
+    ("Rank", "Skill rank (1-%d)" % MAX_RANK, min(15, MAX_RANK), "15 = max from skill points; 16+ needs +Ranks (see D4_S16_skill_ranks.xlsx)."),
     ("Generator", "Generator for Spirit loops", None, "Skill | Mode | Variant of the Basic skill paired with each spender."),
     ("PetAPS", "Pet attacks per second", 1.0, "ASSUMED 1.0: companions' own base attack speed is not in the data."),
     ("WeaponDamage", "Weapon damage (for absolute DPS)", 1000.0, "Illustrative only: absolute DPS = % DPS / 100 x this."),
@@ -202,7 +202,7 @@ def build_row(skill, row, vname, flags):
                 continue
             series = [skill.ev(expr, flags, r, 1.0) * 100 for r in RANKS]   # % weapon damage at speed 1
             # damage must scale with rank the same way at any speed for value(speed) = series * speed^k to hold
-            if abs(skill.ev(expr, flags, 2, 2.0) * 100 - series[1] * 2 ** kk) > 1e-6 * max(1, abs(series[1])):
+            if abs(skill.ev(expr, flags, MAX_RANK, 2.0) * 100 - series[-1] * 2 ** kk) > 1e-6 * max(1, abs(series[-1])):
                 raise NotLinear(expr)
             key = (bucket, kk)
             terms[key] = [a + b for a, b in zip(terms.get(key, [0.0] * len(RANKS)), series)]
@@ -445,14 +445,13 @@ def write_xlsx(results, wspeeds, inp):
     wb.defined_names["In_WeaponTable"] = DefinedName("In_WeaponTable", attr_text=f"Inputs!$A${hr + 1}:$B${last_w}")
     wi.append([])
     wi.append(["Character attacks per second (computed)", None,
-               "= weapon base x (1 + weapon modifier) x (1 + Attack Speed bonus). Every 'cast rate' below is this x the skill's own multiplier."])
+               "Equals weapon base x (1 + weapon modifier) x (1 + Attack Speed bonus). Every 'cast rate' below is this x the skill's own multiplier."])
     ra = wi.max_row
     wi.cell(ra, 1).font = bold
     wi.cell(ra, 2).value = "=In_WeaponBaseAPS*(1+VLOOKUP(In_WeaponType,In_WeaponTable,2,FALSE))*(1+In_ASBonus/100)"
     wi.cell(ra, 2).number_format = "0.000"
     wb.defined_names["In_APS"] = DefinedName("In_APS", attr_text=f"Inputs!$B${ra}")
-    dv = DataValidation(type="list", formula1="=In_WeaponTable", allow_blank=False)
-    dv.formula1 = f"=$A${hr + 1}:$A${last_w}"
+    dv = DataValidation(type="list", formula1=f"$A${hr + 1}:$A${last_w}", allow_blank=False)   # no leading "=" in OOXML
     wi.add_data_validation(dv)
     dv.add(wi.cell([i for i, x in enumerate(INPUTS) if x[0] == "WeaponType"][0] + 2, 2))
     for col, wdt in zip("ABC", (40, 18, 110)):
@@ -536,9 +535,9 @@ def write_xlsx(results, wspeeds, inp):
         wd.row_dimensions[1].height = 48
         wd.freeze_panes = wd[f"{C['Type']}2"]
         wd.auto_filter.ref = f"A1:{L(len(cols))}{n}"
-        dvg = DataValidation(type="list", formula1=f"='{cls} DPS'!${C['Key']}$2:${C['Key']}${n}")
-        wi.add_data_validation(dvg)   # one generator list (first class); other classes can type a key
-        if cls == list(results)[0]:
+        if cls == list(results)[0]:   # one generator list (first class); other classes can type a key
+            dvg = DataValidation(type="list", formula1=f"'{cls} DPS'!${C['Key']}$2:${C['Key']}${n}")
+            wi.add_data_validation(dvg)
             dvg.add(wi.cell([i for i, x in enumerate(INPUTS) if x[0] == "Generator"][0] + 2, 2))
     from openpyxl.workbook.properties import CalcProperties
     wb.calculation = CalcProperties(fullCalcOnLoad=True)   # formulas have no cached values until opened
