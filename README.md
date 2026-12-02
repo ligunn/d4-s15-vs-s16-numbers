@@ -11,7 +11,7 @@
 
 **Season 16 (*Tyrael's Gambit*) just changed a lot of numbers. This repo puts them side by side with Season 15, for every class.**
 
-[Key findings](#key-findings) · [Charts](#the-charts) · [By class](#class-by-class) · [Get the data](#get-the-data) · [Method](#how-it-was-built) · [Caveats](#read-this-before-quoting-a-number)
+[Key findings](#key-findings) · [Charts](#the-charts) · [By class](#class-by-class) · [Skill values by rank](#skill-values-by-rank) · [Get the data](#get-the-data) · [Method](#how-it-was-built) · [Caveats](#read-this-before-quoting-a-number)
 
 </div>
 
@@ -222,14 +222,40 @@ The most even split (17 up, 8 down, median 1.14×, the lowest). Payback and Razo
 </details>
 
 
+## Skill values by rank
+
+**New:** every Druid skill's numbers at **every skill rank from 1 to 40**, read straight from the **live Season 16 game data** (d4data branch `3.3`, build **3.3.0.74415**). Open [`data/D4_S16_skill_ranks.xlsx`](data/D4_S16_skill_ranks.xlsx?raw=true), sheet **Druid**.
+
+- One row per damage payload (and per cooldown, charge or cost line) of each skill; columns **R1 to R40** give the value at that rank. Damage is % of weapon damage, the number the in-game tooltip shows, with no gear, aspects, Paragon or passives.
+- **Variant** is `Base` (nothing picked) or one upgrade or form turned on by itself: Human, Werebear or Werewolf, or a named upgrade such as *Landslip* or *Mega Bear Punch*.
+- **Shown in rank-up tooltip = Yes** marks the line the game shows when you put a point into the skill.
+- Formulas the script cannot evaluate (they need a unique item or aspect value, or the game's own formula is malformed) are on the **Druid unresolved** sheet with the reason. Nothing is guessed: **9** Druid lines, listed there.
+- The **Rank tables** sheet has the game's rank multipliers, so you can check any number by hand.
+
+> [!IMPORTANT]
+> **How "40/15" is read here (assumption).** Every Druid skill takes at most **15** points in the skill tree (`dwMaxTalentRanks = 15` in the game data), so headers **R1 to R15** are blue. **R16 to R40** (gold headers) are reachable only with **+Ranks from gear, Paragon and other bonuses**; 40 is taken as the highest effective rank worth planning for. The game's rank table goes to 150, so `--max-rank` can extend the sheet.
+
+**Boulder** (a *Wrath* skill in Season 16, no longer Core), main hit, Base:
+
+| Rank | 1 | 2 | 3 | 4 | 5 | 10 | 15 | 20 | 25 | 30 | 40 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Damage (%) | 120 | 132 | 144 | 156 | 174 | 240 | 306 | 372 | 438 | 504 | 636 |
+
+*How scaling works:* most damage is `base × SkillRankBonus[rank]` (game table 34: 1.00× at R1, 1.45× at R5, 2.00× at R10, 2.55× at R15, 3.10× at R20, 5.30× at R40). **Trample** and **Cyclone Armor** use a steeper table (38, "2.5x": 4.875× at R15). No Druid cooldown or resource cost changes with rank; they change only with upgrades.
+
+**What it found:** at rank 1 the live data matches the workbook's *S16 final* value for **75 of 78** Druid payloads. The 3 that differ are stale in the older `Payloads` sheet, because the post-PTR patch-note overrides only reached payloads whose value matched the note: **Boulder** *Landslip* bonus hit 120 → **240%**, **Lacerate** payload 0 60 → **90%** and payload 2 6.75 → **10.12%** (both follow Lacerate's 600 → 900% buff).
+
+Other classes use the same script: `rank_tables.py <d4data_root> roster.json <out_dir> Barbarian Necromancer ...` adds a sheet per class. It runs for all eight classes today; only Druid is published so far.
+
 ## Get the data
 
 | File | What it is |
 |---|---|
 | [`data/D4_S15_vs_S16_skill_damage.xlsx`](data/D4_S15_vs_S16_skill_damage.xlsx?raw=true) | **The main deliverable.** 7 sheets, named tables, formulas that recalculate. |
-| [`data/csv/`](data/csv) | The same tables as UTF-8 CSV (`skills`, `payloads`, `notes_numeric`, `notes_text_only`, `class_summary`). |
+| [`data/D4_S16_skill_ranks.xlsx`](data/D4_S16_skill_ranks.xlsx?raw=true) | **Per-rank values (R1 to R40)** for every Druid skill from the live S16 data. Sheets: `README`, `Druid` (table `DruidRanks`), `Druid unresolved`, `Rank tables`. See [Skill values by rank](#skill-values-by-rank). |
+| [`data/csv/`](data/csv) | The same tables as UTF-8 CSV (`skills`, `payloads`, `notes_numeric`, `notes_text_only`, `class_summary`, plus `skill_ranks_druid` and `skill_ranks_druid_unresolved`). |
 | [`data/Notes_numeric_paste_ready.tsv`](data/Notes_numeric_paste_ready.tsv) | The 176-row numeric table as tab-separated text (with `Δ` and `×` as live formulas) for pasting into a sheet. |
-| [`pipeline/d4_s15_s16_pipeline.zip`](pipeline/d4_s15_s16_pipeline.zip?raw=true) | The scripts and prompt that rebuild the base workbook from the raw sources. Same files as [`pipeline/src/`](pipeline/src), zipped. |
+| [`pipeline/d4_s15_s16_pipeline.zip`](pipeline/d4_s15_s16_pipeline.zip?raw=true) | The scripts and prompt that rebuild both workbooks from the raw sources. Same files as [`pipeline/src/`](pipeline/src), zipped. |
 | [`pipeline/postprocess/`](pipeline/postprocess) | The two scripts used to audit and rebuild the *Notes - numeric* sheet afterwards (provided for audit; not standalone). |
 
 ### Inside the workbook
@@ -270,7 +296,7 @@ flowchart LR
 
 | Check | Result |
 |---|---|
-| Damage payload formulas evaluated | **745 of 786** (95%); the rest depend on gear/affix values and are left blank |
+| Damage payload formulas evaluated | **745 of 786** (95%); the rest depend on gear/affix values and are left blank. (On the live 3.3 data the evaluator now resolves 746: it learned the game's `Pow` function.) |
 | Patch-note damage lines whose "from" value equals a real S15 payload | **38 of 49** |
 | Post-PTR (blue) lines linked to a payload and applied as overrides | **14 of 25** |
 
@@ -289,7 +315,8 @@ flowchart LR
 
 > [!WARNING]
 > - **Payloads are not DPS.** They are rank-1 coefficients of weapon damage with every upgrade off. Gear, aspects, Paragon, passives, attack speed, Lucky Hit and crit are excluded on purpose.
-> - **S16 "final" is PTR data plus Blizzard's blue post-PTR lines.** The live S16 datamine was not published when this was built (workbook date 2026-12-01). A post-PTR change that the notes do not state as "from X to Y" is invisible here.
+> - **S16 "final" is PTR data plus Blizzard's blue post-PTR lines.** The live S16 datamine was not published when this was built (workbook date 2026-12-01). A post-PTR change that the notes do not state as "from X to Y" is invisible here. The live branch (`3.3`, build 3.3.0.74415) is now out: the rank workbook uses it, and it shows 3 Druid payloads that the comparison workbook still has at PTR values (see [Skill values by rank](#skill-values-by-rank)).
+> - **Rank values are per-payload coefficients too.** R16 to R40 assume you have the bonus ranks; the sheet does not say how to get them. Companion pets (wolves, ravens, creepers) are shown through the summoning skill's own payloads only.
 > - **Matching is by value.** Patch-note lines are linked to payloads because the numbers agree; payload IDs themselves are opaque, so a coincidence is possible. 11 of 49 damage lines match no single payload (they are displayed totals or bonuses). The `Payloads` sheet shows the source of every value so you can audit it.
 > - **Averages vs medians.** The workbook's `NotesSummary` sheet averages every numeric line per class regardless of unit, so it is only a rough index; the charts use the **median of damage-related lines** instead.
 > - **Multipliers flatter small bases.** A 0.175% → 0.625% aspect line is 3.6×, and still tiny. Medians mix lines of very different size, and Sorcerer (n=4) and Paladin (n=7) have few. Use them for direction, not for ranking builds.
@@ -306,11 +333,12 @@ Spot-found a wrong number? Please open an issue with the row and the patch-note 
 ├── assets/png/                 charts (light + dark) and the hero banner
 ├── data/
 │   ├── D4_S15_vs_S16_skill_damage.xlsx
+│   ├── D4_S16_skill_ranks.xlsx   Druid skill values at ranks 1-40 (live S16)
 │   ├── Notes_numeric_paste_ready.tsv
-│   └── csv/                    skills, payloads, notes_numeric, notes_text_only, class_summary
+│   └── csv/                    skills, payloads, notes_numeric, notes_text_only, class_summary, skill_ranks_druid(_unresolved)
 ├── pipeline/
 │   ├── d4_s15_s16_pipeline.zip   the same files as src/, zipped
-│   ├── src/                      parse, extract, merge, build scripts + roster + the Claude Code prompt
+│   ├── src/                      parse, extract, merge, build, rank_tables scripts + roster + the Claude Code prompt
 │   └── postprocess/              audit + rebuild of the numeric Notes sheet
 └── scripts/make_charts.py      regenerates every chart from the workbook
 ```
@@ -344,10 +372,31 @@ The full recipe, including the sparse datamine checkout, is in [`pipeline/src/CL
 Branches: `3.2` for S15, then the live `3.3` branch if it exists, otherwise `3.3_ptr`.
 </details>
 
+<details>
+<summary><b>Rebuild the per-rank skill tables</b></summary>
+
+```bash
+pip install openpyxl
+# sparse-checkout the live branch as above (git clone ... -b 3.3 ... d4data_3.3), then:
+cd pipeline/src
+python -I scripts/rank_tables.py ../../d4data_3.3 roster.json ../../data Druid
+```
+
+| Argument | What it does |
+|---|---|
+| `<d4data_root>` | The checked-out datamine branch to read (one build only; no S15/S16 comparison here). |
+| `roster.json` | Which skills belong to which class (the same 198-skill roster the comparison uses). |
+| `<out_dir>` | Writes `D4_S16_skill_ranks.xlsx` there and the CSVs to `<out_dir>/csv/`. |
+| `Druid ...` | One or more class names; each becomes a sheet. Defaults to Druid. |
+| `--max-rank N` | Last rank column (default 40). |
+
+It reuses the formula evaluator in `extract_datamine.py` with the skill rank (`sLevel`) set to each rank in turn, and reads each skill's max points from `SkillTreeRewards.gam.json` (now in `sparse_patterns.txt`).
+</details>
+
 ## Sources and credits
 
 - **Patch notes:** [Blizzard, Diablo IV Patch Notes](https://news.blizzard.com/en-us/article/24316980/diablo-iv-patch-notes) (version 3.3.0).
-- **Game data:** the community [**d4data**](https://github.com/DiabloTools/d4data) datamine, branches `3.2` and `3.3_ptr`.
+- **Game data:** the community [**d4data**](https://github.com/DiabloTools/d4data) datamine, branches `3.2` and `3.3_ptr` (comparison workbook) and `3.3` live, build 3.3.0.74415 (rank workbook).
 - Built with [Claude](https://claude.ai) for the research, parsing and charts, and audited and extended by hand in Excel.
 
 ## Legal

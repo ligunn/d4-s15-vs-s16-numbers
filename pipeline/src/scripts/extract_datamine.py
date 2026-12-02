@@ -14,7 +14,7 @@ import os
 import re
 import sys
 
-S15, S16, ROSTER, OUT = sys.argv[1:5]
+S15 = S16 = ROSTER = OUT = None   # set from argv in __main__ (the module is also imported by rank_tables.py)
 
 
 # ------------------------------------------------------------------ formula evaluator
@@ -54,8 +54,8 @@ def power_sf(root, name):
 
 
 class Ctx:
-    def __init__(self, sf, tables, flags, root=None):
-        self.sf, self.tables, self.flags, self.root = sf, tables, flags, root
+    def __init__(self, sf, tables, flags, root=None, rank=1):
+        self.sf, self.tables, self.flags, self.root, self.rank = sf, tables, flags, root, rank
         self.memo = {}
         self.stack = set()
 
@@ -216,7 +216,7 @@ def evaluate(text, ctx):
         if stub is not None:
             return lambda s=stub: s
         fn = {"min": min, "max": max, "floor": lambda *a: float(int(a[0] // 1)), "ceil": lambda *a: -float(int(-a[0] // 1)),
-              "abs": abs, "round": lambda *a: float(round(a[0]))}.get(n)
+              "abs": abs, "round": lambda *a: float(round(a[0])), "pow": lambda *a: float(a[0] ** a[1])}.get(n)
         if fn is None:
             raise Unresolved("func " + name)
         return lambda: fn(*[a() for a in args])
@@ -226,8 +226,8 @@ def evaluate(text, ctx):
         if m:
             n = int(m.group(1))
             return lambda: ctx.sf_val(n)
-        if name == "sLevel":
-            return lambda: 1.0
+        if name.lower() == "slevel":
+            return lambda: float(ctx.rank)   # skill rank (1 unless rank_tables.py asks for another)
         m = re.fullmatch(r'PowerTag\.(\w+)\.?"Script Formula (\d+)"', name)
         if m:
             other, n = m.group(1), int(m.group(2))
@@ -238,7 +238,7 @@ def evaluate(text, ctx):
                 sf2 = power_sf(ctx.root, other)
                 if sf2 is None:
                     raise Unresolved("PowerTag." + other)
-                return Ctx(sf2, ctx.tables, ctx.flags, ctx.root).sf_val(n)
+                return Ctx(sf2, ctx.tables, ctx.flags, ctx.root, ctx.rank).sf_val(n)
             return xref
         m = re.fullmatch(r"Mod\.(\w+)", name)
         if m:
@@ -377,4 +377,6 @@ def main():
     print("top unresolved reasons:", sorted(REASONS.items(), key=lambda kv: -kv[1])[:25])
 
 
-main()
+if __name__ == "__main__":
+    S15, S16, ROSTER, OUT = sys.argv[1:5]
+    main()
