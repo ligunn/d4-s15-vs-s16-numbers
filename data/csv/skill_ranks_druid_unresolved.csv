@@ -1,0 +1,10 @@
+﻿Class,Skill,Line,Formula,Reason
+Druid,Earth Spike,Payload 6,SF_38,Affix_Value_1#Helm_Unique_Druid_100_x2
+Druid,Pulverize,Payload 4,SF_0 * SF_23,Affix_Value_1#legendary_druid_074
+Druid,Pulverize,Payload 5,SF_36,Affix_Value_1#2HMace_Unique_Druid_100
+Druid,Earthen Bulwark,Payload 2,SF_14,SF_14
+Druid,Ravens,Payload 0,SF_7,primary :
+Druid,Ravens,Payload 7,SF_7,primary :
+Druid,Wolves,Cooldown,SF_37 ? 0 : SF_6,Druid_Extra_Charges#Druid_WolfPack
+Druid,Wolves,Charge recharge time,SF_37 ? SF_6 : 0,Druid_Extra_Charges#Druid_WolfPack
+Druid,Wolves,Max charges,SF_37? (SF_38) : 0,Druid_Extra_Charges#Druid_WolfPack

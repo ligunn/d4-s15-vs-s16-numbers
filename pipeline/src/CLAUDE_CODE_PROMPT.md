@@ -53,6 +53,12 @@ Env var `D4_WORK` (default `work`) is the working folder for all scripts.
      Lacerate 600% -> 900%, Charge battering ram burn 252% -> 126%, Bone Spear/Blood Lance 160% -> 175%, Firewall Ring of Fire 300% -> 100%.
      Upheaval (200%), Corpse Explosion (180%) and Blood Mist should show no payload change.
 
+## Optional: per-rank skill values (Season 16 live)
+`python -I scripts\rank_tables.py d4data_3.3 roster.json work Druid` (list any classes; `--max-rank N`, default 40) evaluates every
+damage payload, cooldown, charge and cost formula at skill ranks 1..N from ONE build and writes `work\csv\skill_ranks_<class>.csv`,
+`work\csv\skill_ranks_<class>_unresolved.csv` and `work\D4_S16_skill_ranks.xlsx` (a sheet per class). Spot-check: Boulder damage
+R1 = 120%, R5 = 174%, R15 = 306% (table 34, SkillRankBonus). Formulas it cannot evaluate go to the unresolved file; never fill them in by hand.
+
 ## Known limits to keep in the README sheet (do not "fix" these by guessing)
 - Values are rank-1 coefficients of weapon damage per payload, not DPS. Gear, aspects, paragon, passives, attack speed, Lucky Hit and crit are excluded.
 - Ternary precedence in the game's formula language was calibrated empirically: `1 + Mod.X ? A : 0` means `1 + (Mod.X ? A : 0)`.
