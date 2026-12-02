@@ -1,0 +1,349 @@
+{
+  "class": "Druid",
+  "resource": "Spirit",
+  "default_generator": "Earth Spike | Cast | Base",
+  "about": "How each Druid skill turns into damage per cast. Every expression is evaluated by the game's own formula engine against the skill's power file (SF_n = that skill's Script Formula n, Mod.X = upgrade flag X). See pipeline/src/scripts/dps_tables.py for the field reference. src: data = the count/duration is a game formula; tooltip = the count comes from the skill's tooltip text; assumed = our reading, explained in note.",
+  "skills": [
+    {
+      "key": "Druid_Earthspike_Instant",
+      "rows": [
+        {"mode": "Cast", "type": "cast", "gen": "SF_5",
+         "mult_max": "Mod.UpgradeA ? (1 + SF_15 * SF_14) : 1",
+         "comps": [
+           {"label": "Spike", "kind": "hit", "dmg": "SF_3", "n": "1", "src": "data"},
+           {"label": "Aftershock second spike", "when": "Mod.UpgradeC", "kind": "hit", "dmg": "SF_3 * SF_28", "n": "1", "src": "tooltip",
+            "note": "Appears at the previously targeted location; counted as a hit on a stationary target."}
+         ],
+         "notes": ["Megalith Stone stacks (+25%x per stack, 3 stacks) are in the upper bound only."]}
+      ]
+    },
+    {
+      "key": "Druid_Claw",
+      "rows": [
+        {"mode": "Cast", "type": "cast", "gen": "SF_3",
+         "comps": [
+           {"label": "Claw", "kind": "hit", "dmg": "Mod.UpgradeA ? SF_9 : (Mod.UpgradeB ? SF_20 : (Mod.UpgradeC ? SF_21 : SF_0))",
+            "n": "Mod.UpgradeA ? 2 : 1", "src": "tooltip", "note": "Viper Strikes: 'attacks twice'."},
+           {"label": "Viper Strikes poison", "when": "Mod.UpgradeA", "kind": "dot", "rate": "SF_8", "dur": "SF_6", "n": "1", "src": "assumed",
+            "note": "One poison application per cast (not one per strike)."},
+           {"label": "Lightning Claw Dancing Bolts", "when": "Mod.UpgradeB", "kind": "hit", "dmg": "SF_30", "n": "0", "n_max": "SF_28 * SF_29", "src": "tooltip",
+            "note": "50% chance to spawn 3 bolts that move on their own; only the upper bound counts them (expected number, all hitting)."}
+         ]}
+      ]
+    },
+    {
+      "key": "Druid_StormStrike",
+      "zero": ["Druid_StormStrike_HitAdditionalTargets", "Affix_Value_2#Ring_Unique_Druid_100"],
+      "rows": [
+        {"mode": "Cast", "type": "cast", "gen": "SF_2",
+         "comps": [
+           {"label": "Strike", "kind": "hit", "dmg": "Mod.UpgradeB ? SF_19 : (Mod.Mod14 ? SF_0 * SF_29 : SF_0)", "n": "1", "src": "data"},
+           {"label": "Focused Strike chains (same target)", "when": "Mod.UpgradeC", "kind": "hit", "dmg": "SF_0 * SF_28", "n": "SF_3", "src": "tooltip",
+            "note": "Chains go to other enemies, so on one target they count only with Focused Strike, which keeps chaining to the same target for 150%x."}
+         ]}
+      ]
+    },
+    {
+      "key": "Druid_WindShear",
+      "rows": [
+        {"mode": "Cast", "type": "cast", "gen": "SF_5",
+         "comps": [
+           {"label": "Blade", "kind": "hit", "dmg": "SF_0", "n": "1", "n_max": "Mod.UpgradeC ? SF_32 : 1", "src": "data",
+            "note": "Solar Wind 'may only hit 4 targets and may hit the same target': upper bound counts 4 hits."},
+           {"label": "Boomerang return", "when": "Mod.UpgradeA", "kind": "hit", "dmg": "SF_0 * (1 + SF_39)", "n": "1", "src": "tooltip",
+            "note": "Return pass deals +150% bonus damage to enemies already hit."},
+           {"label": "Wind Swept extra blades", "when": "Mod.UpgradeB", "kind": "hit", "dmg": "SF_45", "n": "0", "n_max": "2", "src": "tooltip",
+            "note": "2 extra projectiles fan out; upper bound assumes both hit."},
+           {"label": "Solar Wind Dancing Bolt", "when": "Mod.UpgradeC", "kind": "hit", "dmg": "SF_27", "n": "0", "n_max": "SF_32", "src": "tooltip"}
+         ]}
+      ]
+    },
+    {
+      "key": "Druid_Maul",
+      "rows": [
+        {"mode": "Cast", "type": "cast", "gen": "SF_0",
+         "comps": [
+           {"label": "Maul", "kind": "hit", "dmg": "Mod.UpgradeA ? SF_22 : (Mod.UpgradeC ? SF_17 : SF_1)", "n": "1", "src": "data"}
+         ]}
+      ]
+    },
+    {
+      "key": "Druid_landslide",
+      "rows": [
+        {"mode": "Cast", "type": "cast",
+         "mult": "(Mod.Upgrade1 ? (1 + SF_39) : 1) * (Mod.UpgradeB ? (1 + SF_31 - SF_32 * (SF_10 - 1) / 2) : 1)",
+         "comps": [
+           {"label": "Pillars", "kind": "hit", "dmg": "Mod.UpgradeA ? SF_30 : SF_1", "n": "Mod.UpgradeB ? SF_10 : 1", "n_max": "SF_10", "src": "assumed",
+            "note": "The pillar count is game data, but how many land on one enemy is not. Conservative: 1 (all, with Vengeance of Earth, whose pillars seek targets). Upper bound: all."}
+         ],
+         "notes": ["Vengeance of Earth: first pillar +120%, each later pillar 30% less; averaged over the pillars.",
+                   "Initial Damage Bonus (+100% on the first enemy hit) counts on a single target."]}
+      ]
+    },
+    {
+      "key": "Druid_Pulverize",
+      "rows": [
+        {"mode": "Cast", "type": "cast",
+         "mult": "(Mod.Upgrade1 ? (1 + SF_39) : 1) * (Mod.Upgrade4 ? (1 + SF_11) : 1)",
+         "mult_max": "(Mod.Upgrade1 ? (1 + SF_39 + SF_40 * SF_56) : 1) * (Mod.Upgrade4 ? (1 + SF_19) : 1)",
+         "comps": [
+           {"label": "Slam", "kind": "hit", "dmg": "Mod.UpgradeC ? SF_42 : SF_0", "n": "1", "src": "data"},
+           {"label": "Shockwave Tectonic Spikes", "when": "Mod.UpgradeB", "kind": "hit", "dmg": "SF_28", "n": "1", "src": "tooltip"}
+         ],
+         "notes": ["Greater Pulverize's 400% bonus 'split evenly between all targets' is not modelled (its base is not stated).",
+                   "Upper bound: 2 Overpower stacks consumed (Damage Bonus) and Berserking (Initial Damage Bonus)."]}
+      ]
+    },
+    {
+      "key": "Druid_Tornado",
+      "rows": [
+        {"mode": "Cast", "type": "cast",
+         "comps": [
+           {"label": "Tornado", "kind": "hit", "dmg": "SF_1", "n": "Mod.Upgrade1 ? (1 + SF_17) : 1", "src": "tooltip",
+            "note": "One hit per tornado per target (it travels through). Additional Tornado: 20% chance of a second, counted at its expected value."},
+           {"label": "Explosive mini-tornadoes", "when": "Mod.UpgradeB", "kind": "hit", "dmg": "SF_30", "n": "0", "n_max": "SF_29", "src": "tooltip"}
+         ],
+         "mult_max": "Mod.UpgradeA ? (1 + SF_35 * SF_4) : 1",
+         "notes": ["Greater Tornado merges two casts into one 2x tornado, so damage per cast is unchanged; not modelled separately.",
+                   "Swelling Storm (+35%x per second) is in the upper bound at full duration."]}
+      ]
+    },
+    {
+      "key": "Druid_LightningStorm",
+      "rows": [
+        {"mode": "Channel", "type": "cast", "when": "!Mod.UpgradeC",
+         "cast_time": "SF_2", "cost": "SF_5",
+         "mult": "Mod.Upgrade1 ? (1 + SF_17) : 1", "mult_max": "Mod.Upgrade1 ? (1 + SF_18) : 1",
+         "comps": [
+           {"label": "Lightning strikes per period", "kind": "hit", "dmg": "SF_0", "n": "1",
+            "n_max": "SF_14 * SF_12 + (Mod.Upgrade2 ? SF_21 : 0) + (Mod.UpgradeA ? SF_28 : 0)", "src": "assumed",
+            "note": "Strikes land on random enemies in the area. Conservative: 1 strike per period hits the target; upper bound: every strike at full size."}
+         ],
+         "notes": ["Channelled: one 'cast' here is one strike period (SF_2 = 0.5 s / attack speed) costing SF_5 Spirit.",
+                   "Omnibolt combines strikes into one hit (+50%x per strike); not modelled separately."]},
+        {"mode": "Aura", "type": "aura", "when": "Mod.UpgradeC",
+         "period": "SF_2", "cost": "SF_5",
+         "mult": "Mod.Upgrade1 ? (1 + SF_17) : 1",
+         "comps": [
+           {"label": "Hero of the Storm strike", "kind": "hit", "dmg": "SF_32", "n": "1", "src": "assumed",
+            "note": "Toggled storm that travels with you; assumed to keep the 0.5 s / attack speed period and per-period Spirit cost of the channel."}
+         ]}
+      ]
+    },
+    {
+      "key": "Druid_Shred_NEW",
+      "as_extra": "Mod.Enhancement ? (1 + SF_16) : 1",
+      "rows": [
+        {"mode": "Cast", "type": "cast",
+         "mult": "Mod.UpgradeA ? (1 + SF_38) : 1",
+         "comps": [
+           {"label": "1st attack", "kind": "hit", "dmg": "SF_12", "n": "1/3", "src": "assumed",
+            "note": "Combo: each cast performs the next attack of the trio, so one cast = one third of the cycle."},
+           {"label": "2nd attack", "kind": "hit", "dmg": "SF_13", "n": "1/3", "src": "assumed"},
+           {"label": "3rd attack", "kind": "hit", "dmg": "Mod.UpgradeB ? SF_33 : SF_14", "n": "1/3", "src": "assumed"}
+         ],
+         "notes": ["Enhanced Shred's +20% Attack Speed is in its tooltip, not its attack-speed formula; applied from the tooltip.",
+                   "Storm Shred: +80% bonus damage as Lightning, applied as 1.8x."]}
+      ]
+    },
+    {
+      "key": "Druid_StoneBurst",
+      "rows": [
+        {"mode": "Cast", "type": "cast", "cast_time": "SF_5 * SF_10",
+         "comps": [
+           {"label": "Channel ticks", "kind": "hit", "dmg": "SF_6", "n": "SF_10", "src": "assumed",
+            "note": "Channel until full size (SF_10 = 2 growth periods of SF_5 = 0.5 s / attack speed), one tick per period, then detonate."},
+           {"label": "Detonation", "kind": "hit", "dmg": "SF_1", "n": "1", "src": "data"}
+         ],
+         "notes": ["Rumbling Stones (keep channelling, periodic detonations for 10 Spirit) and Living Stones (3 s self-growing) change the cycle; their timing is not modelled beyond the base cycle.",
+                   "Epicenter's +40% per growth mark is not included."]}
+      ]
+    },
+    {
+      "key": "Druid_Trample",
+      "rows": [
+        {"mode": "Cast", "type": "cast", "gen": "SF_8",
+         "mult": "(Mod.Mod1 ? (1 + SF_19) : 1) * (Mod.UpgradeA ? (1 + SF_23 * SF_24) : 1)",
+         "comps": [
+           {"label": "Trample", "kind": "hit", "dmg": "Mod.UpgradeB ? SF_33 : SF_6", "n": "1", "src": "data"},
+           {"label": "Trampled Earth pillars", "when": "Mod.UpgradeB", "kind": "hit", "dmg": "SF_33", "n": "1", "src": "tooltip",
+            "note": "Pillars form along the path and around the target location."}
+         ],
+         "notes": ["Trample's attack-speed formula is the constant 1: its cast time does not scale with attack speed (taken as 1 s).",
+                   "Enhanced Trample (+150%x, less per extra enemy) and Brunt Force (+500% to the first target) both apply in full on one target.",
+                   "Exsanguination's explosion hits other enemies, not the target."]}
+      ]
+    },
+    {
+      "key": "Druid_Hurricane",
+      "rows": [
+        {"mode": "Cast", "type": "cast", "when": "!Mod.UpgradeC",
+         "mult": "Mod.UpgradeA ? (1 + SF_14 * SF_3 / 2) : 1",
+         "comps": [
+           {"label": "Hurricane pulses", "kind": "hit", "dmg": "SF_0", "n": "SF_3 / SF_5", "src": "data",
+            "note": "One pulse every SF_5 = 0.5 s for SF_3 = 6 s; the tooltip total is payload 1 = SF_0 x 12."},
+           {"label": "Twin Storms Dancing Bolts", "when": "Mod.UpgradeB", "kind": "hit", "dmg": "SF_43", "n": "0", "n_max": "SF_42 * SF_44 * SF_3 / SF_5", "src": "tooltip"}
+         ],
+         "notes": ["Rapid Intensification (+30%x per second active) averages to 1 + 0.3 x 3 over the 6 s.",
+                   "Twin Storms: 2 charges, 20 s recharge; sustained rate = 1 cast per recharge."]},
+        {"mode": "Aura", "type": "aura", "when": "Mod.UpgradeC",
+         "period": "SF_5", "cost": "SF_29 * SF_5",
+         "comps": [
+           {"label": "Derecho pulse", "kind": "hit", "dmg": "SF_0", "n": "1", "src": "data"}
+         ],
+         "notes": ["Derecho: no cooldown, toggled on, drains SF_29 Spirit per second while active."]}
+      ]
+    },
+    {
+      "key": "Druid_Boulder",
+      "rows": [
+        {"mode": "Cast", "type": "cast",
+         "mult": "Mod.UpgradeA ? (1 + SF_22) : 1",
+         "comps": [
+           {"label": "Boulder hit", "kind": "hit", "dmg": "SF_0", "n": "Mod.Upgrade2 ? (1 + SF_38) : 1", "n_max": "(Mod.Upgrade2 ? (1 + SF_38) : 1) * SF_6 / SF_3", "src": "assumed",
+            "note": "The boulder 'repeatedly' knocks enemies back. Conservative: 1 hit per boulder. Upper bound: one hit every SF_3 (0.2 s / attack speed) for its lifetime SF_6. Additional Boulder: 20% chance of a free second boulder, at expected value."},
+           {"label": "Landslip landing bonus", "when": "Mod.UpgradeC", "kind": "hit", "dmg": "SF_0 * SF_32", "n": "1", "src": "data"}
+         ],
+         "notes": ["Crushing Impact (+300%x to the first enemy hit) applies in full on one target.",
+                   "A Boulder poison DoT (buff 22, 80% over 4 s) exists in the data but no payload or upgrade text applies it; not modelled."]}
+      ]
+    },
+    {
+      "key": "Druid_Rabies",
+      "rows": [
+        {"mode": "Cast", "type": "cast",
+         "comps": [
+           {"label": "Bite", "kind": "hit", "dmg": "SF_7", "n": "1", "src": "data"},
+           {"label": "Rabies poison", "when": "!Mod.UpgradeC", "kind": "dot", "rate": "SF_2", "dur": "SF_1", "n": "1", "src": "data"},
+           {"label": "Malaise delayed hit", "when": "Mod.UpgradeC", "kind": "hit", "dmg": "SF_0", "n": "1", "src": "tooltip",
+            "note": "Malaise deals the full poison total as one direct hit after 4 s."}
+         ],
+         "notes": ["Relapse / Superinfection make Rabies a Core skill with a Spirit cost and no cooldown; then DoT stacking vs refresh decides its sustained DPS.",
+                   "Enhanced Rabies (damage grows over the disease's lifetime) is not modelled: its tooltip value reuses SF_14 = 10, which is also the cost reduction, so the intended number is unclear."]}
+      ]
+    },
+    {
+      "key": "Druid_Ravens",
+      "sf_overrides": {"SF_4": "6", "SF_23": "0"},
+      "zero": ["Global_Raven_Attack_Period"],
+      "rows": [
+        {"mode": "Active", "type": "cast",
+         "comps": [
+           {"label": "Raven swarm ticks", "kind": "hit", "dmg": "SF_7", "n": "SF_4 / SF_5", "src": "data",
+            "note": "Swarm deals SF_3 over SF_4 = 6 s as one tick (SF_7) every SF_5 = 0.5 s."}
+         ],
+         "notes": ["SF_4 is malformed in the game file ('SF_35 ? : SF_37 : 6'); with the Season 10 chaos perk not equipped it is 6, the tooltip value.",
+                   "SF_23 (used by the passive damage formula when the Vulnerable upgrade is on) is empty in the game file; taken as 0, so that upgrade adds no damage."]},
+        {"mode": "Passive", "type": "periodic", "period": "SF_2",
+         "comps": [
+           {"label": "Raven attacks", "kind": "hit", "dmg": "SF_0", "n": "SF_1", "src": "data",
+            "note": "SF_1 ravens, each attacking every SF_2 = 5 s."}
+         ]}
+      ]
+    },
+    {
+      "key": "Druid_VineCreeper",
+      "rows": [
+        {"mode": "Active", "type": "cast",
+         "comps": [
+           {"label": "Strangle poison", "when": "!Mod.UpgradeC", "kind": "dot", "rate": "SF_9", "dur": "SF_7", "n": "1", "src": "data"},
+           {"label": "Toxic Vegetation aura poison", "when": "Mod.UpgradeC", "kind": "dot", "rate": "SF_36", "dur": "SF_7", "n": "1", "src": "assumed",
+            "note": "Mapped to buff 22 (rate SF_36 for SF_7 s), the buff whose rate matches the aura."},
+           {"label": "Carnivorous direct hit", "when": "Mod.UpgradeB", "kind": "hit", "dmg": "SF_38", "n": "1", "src": "data"}
+         ]},
+        {"mode": "Passive", "type": "periodic", "period": "SF_0",
+         "comps": [
+           {"label": "Creeper poison", "kind": "dot", "rate": "SF_1 / SF_2", "dur": "SF_2", "n": "SF_23", "src": "data",
+            "note": "Each of SF_23 creepers emerges every SF_0 = 7 s and poisons for SF_1 over SF_2 = 6 s."}
+         ]}
+      ]
+    },
+    {
+      "key": "Druid_WolfPack",
+      "zero": ["Druid_Extra_Charges#Druid_WolfPack"],
+      "rows": [
+        {"mode": "Active", "type": "cast",
+         "mult": "Mod.UpgradeB ? (1 + SF_30) : 1",
+         "mult_max": "(Mod.UpgradeB ? (1 + SF_30) : 1) * (Mod.Enhancement ? (1 + SF_13) : 1) * (Mod.Upgrade1 ? (1 + SF_11) : 1)",
+         "comps": [
+           {"label": "Feral Dash", "kind": "hit", "dmg": "SF_4", "n": "SF_0", "src": "tooltip", "note": "Every wolf lunges at the target."}
+         ]},
+        {"mode": "Passive", "type": "periodic", "period": "1", "speed": "pet", "pet_as_mult": "1.15",
+         "mult": "Mod.UpgradeB ? (1 + SF_30) : 1",
+         "mult_max": "(Mod.UpgradeB ? (1 + SF_30) : 1) * (Mod.Enhancement ? (1 + SF_13) : 1) * (Mod.Upgrade1 ? (1 + SF_11) : 1)",
+         "comps": [
+           {"label": "Wolf bites", "kind": "hit", "dmg": "SF_3", "n": "SF_0", "src": "assumed",
+            "note": "Bite rate = the wolves' own attacks per second x 1.15 (Druid_Wolf_Attack). The wolves' base attack speed is not in the data: it is the 'Pet attacks per second' input (ASSUMED)."}
+         ]}
+      ]
+    },
+    {
+      "key": "Druid_EarthenBulwark",
+      "rows": [
+        {"mode": "Cast", "type": "cast",
+         "comps": [
+           {"label": "Earthen Shrapnel", "when": "Mod.UpgradeB", "kind": "hit", "dmg": "SF_26", "n": "1", "src": "tooltip",
+            "note": "When the Barrier breaks or expires."},
+           {"label": "Travertine Tectonic Spikes (total)", "when": "Mod.UpgradeC", "kind": "hit", "dmg": "SF_31", "n": "1", "src": "tooltip"}
+         ]}
+      ]
+    },
+    {"key": "Druid_DebilitatingRoar", "rows": [{"mode": "Cast", "type": "cast", "comps": []}]},
+    {
+      "key": "Druid_CycloneArmor",
+      "rows": [
+        {"mode": "Active", "type": "cast",
+         "comps": [{"label": "Knockback blast", "kind": "hit", "dmg": "SF_1", "n": "1", "src": "data"}]}
+      ]
+    },
+    {
+      "key": "Druid_BloodHowl",
+      "rows": [
+        {"mode": "Cast", "type": "cast",
+         "comps": [
+           {"label": "Berserking Howl poison", "when": "Mod.UpgradeC", "kind": "dot", "rate": "SF_20 / SF_21", "dur": "SF_21", "n": "1", "src": "assumed",
+            "note": "Counted once per cast on the target."}
+         ]}
+      ]
+    },
+    {
+      "key": "Druid_Cataclysm",
+      "rows": [
+        {"mode": "Cast", "type": "cast",
+         "comps": [
+           {"label": "Lightning strikes", "kind": "hit", "dmg": "SF_0", "n": null, "n_max": "SF_3 / SF_8", "src": "assumed",
+            "note": "One strike every SF_8 = 0.11 s for SF_3 = 8 s, 'striking wildly': how many hit one target is not in the data."},
+           {"label": "Twisters", "kind": "hit", "dmg": "SF_1", "n": null, "n_max": "SF_3 / SF_7", "src": "assumed",
+            "note": "One twister every SF_7 = 1.35 s."},
+           {"label": "Tectonic Spikes", "when": "Mod.UpgradeC", "kind": "hit", "dmg": "SF_52", "n": null, "src": "assumed",
+            "note": "Spike frequency is not in the data."}
+         ],
+         "notes": ["Upper bound assumes every strike and twister hits the target, which overstates single-target damage a lot."]}
+      ]
+    },
+    {"key": "Druid_GrizzlyRage", "rows": [{"mode": "Cast", "type": "cast", "comps": [],
+      "notes": ["A damage buff, not a damage skill: +5%x per hit up to 150%x for 20 s; buff value not converted to DPS here."]}]},
+    {
+      "key": "Druid_Lacerate",
+      "rows": [
+        {"mode": "Cast", "type": "cast", "cast_time": "SF_1",
+         "mult": "Mod.Upgrade2 ? (1 + SF_40 * (SF_6 - 1) / 2) : 1",
+         "comps": [
+           {"label": "Dash strikes", "kind": "hit", "dmg": "SF_4", "n": "SF_6", "src": "data",
+            "note": "SF_6 strikes every SF_2 = 0.2 s; each strike's damage includes PowerFinalizedAttackSpeed, so Lacerate's damage per cast scales with attack speed."}
+         ],
+         "notes": ["Cast time = the dash duration SF_1 (you are Immune and dashing, assumed unable to act).",
+                   "Damage Bonus to Target (+5%x stacking per strike on the same enemy) averages to 1 + 0.05 x (strikes - 1) / 2.",
+                   "Payload 2 ((SF_4 x 0.45) / 4) has no tooltip label; not modelled."]}
+      ]
+    },
+    {
+      "key": "Druid_Petrify",
+      "rows": [
+        {"mode": "Cast", "type": "cast",
+         "comps": [{"label": "Seismic Shift petrify hit", "when": "Mod.UpgradeB", "kind": "hit", "dmg": "SF_16", "n": "1", "src": "data"}],
+         "notes": ["Base Petrify is a stun plus Critical Strike Damage debuff; crits are outside this model."]}
+      ]
+    }
+  ]
+}

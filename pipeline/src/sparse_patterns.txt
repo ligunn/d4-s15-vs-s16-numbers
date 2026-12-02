@@ -12,3 +12,4 @@
 /json/base/meta/GameBalance/PowerFormulaTables.gam.json
 /json/enUS_Text/meta/StringList/Power_*.stl.json
 /json/base/meta/GameBalance/SkillTreeRewards.gam.json
+/json/base/meta/ItemType/*.itt.json

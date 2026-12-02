@@ -59,10 +59,18 @@ damage payload, cooldown, charge and cost formula at skill ranks 1..N from ONE b
 `work\csv\skill_ranks_<class>_unresolved.csv` and `work\D4_S16_skill_ranks.xlsx` (a sheet per class). Spot-check: Boulder damage
 R1 = 120%, R5 = 174%, R15 = 306% (table 34, SkillRankBonus). Formulas it cannot evaluate go to the unresolved file; never fill them in by hand.
 
+## Optional: single-target DPS model (Season 16 live)
+`python -I scripts\dps_tables.py d4data_3.3 dps_spec work Druid` reads `dps_spec\<class>.json` (which payloads and DoT buffs make up one
+cast, hit counts, cast-time overrides, each tagged data / tooltip / assumed) and writes `work\csv\dps_<class>.csv`,
+`work\csv\dps_<class>_by_rank.csv` and `work\D4_S16_dps.xlsx` (Inputs sheet + live formulas). Needs the ItemType files (weapon speed) from
+`sparse_patterns.txt`. Spot-check at the defaults (rank 15, staff, 0% attack speed): Earth Spike 229.5% per cast, 0.667 s cast, 344.25 %/s;
+Lacerate 2295% per cast over 2 s; Rabies base 836.4% per cast (71.4% bite + 765% poison) on a 12 s cooldown = 69.7 %/s.
+A new class needs only a new spec file; the script stops with the skill and variant if a formula cannot be evaluated.
+
 ## Known limits to keep in the README sheet (do not "fix" these by guessing)
 - Values are rank-1 coefficients of weapon damage per payload, not DPS. Gear, aspects, paragon, passives, attack speed, Lucky Hit and crit are excluded.
 - Ternary precedence in the game's formula language was calibrated empirically: `1 + Mod.X ? A : 0` means `1 + (Mod.X ? A : 0)`.
-  `PowerFinalizedAttackSpeed` is treated as 1; passive/paragon/talent bonuses as 0. Do not change this without re-running the spot checks above.
+  `PowerFinalizedAttackSpeed` is treated as 1 (dps_tables.py passes real attack speeds); passive/paragon/talent bonuses as 0. Do not change this without re-running the spot checks above.
 - Payload IDs are opaque; variant-specific note lines are matched to payloads by value, so a coincidence is possible. Keep the "Source" column auditable.
 
 ## Constraints
