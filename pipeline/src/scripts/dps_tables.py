@@ -445,14 +445,13 @@ def write_xlsx(results, wspeeds, inp):
     wb.defined_names["In_WeaponTable"] = DefinedName("In_WeaponTable", attr_text=f"Inputs!$A${hr + 1}:$B${last_w}")
     wi.append([])
     wi.append(["Character attacks per second (computed)", None,
-               "= weapon base x (1 + weapon modifier) x (1 + Attack Speed bonus). Every 'cast rate' below is this x the skill's own multiplier."])
+               "Equals weapon base x (1 + weapon modifier) x (1 + Attack Speed bonus). Every 'cast rate' below is this x the skill's own multiplier."])
     ra = wi.max_row
     wi.cell(ra, 1).font = bold
     wi.cell(ra, 2).value = "=In_WeaponBaseAPS*(1+VLOOKUP(In_WeaponType,In_WeaponTable,2,FALSE))*(1+In_ASBonus/100)"
     wi.cell(ra, 2).number_format = "0.000"
     wb.defined_names["In_APS"] = DefinedName("In_APS", attr_text=f"Inputs!$B${ra}")
-    dv = DataValidation(type="list", formula1="=In_WeaponTable", allow_blank=False)
-    dv.formula1 = f"=$A${hr + 1}:$A${last_w}"
+    dv = DataValidation(type="list", formula1=f"$A${hr + 1}:$A${last_w}", allow_blank=False)   # no leading "=" in OOXML
     wi.add_data_validation(dv)
     dv.add(wi.cell([i for i, x in enumerate(INPUTS) if x[0] == "WeaponType"][0] + 2, 2))
     for col, wdt in zip("ABC", (40, 18, 110)):
@@ -536,9 +535,9 @@ def write_xlsx(results, wspeeds, inp):
         wd.row_dimensions[1].height = 48
         wd.freeze_panes = wd[f"{C['Type']}2"]
         wd.auto_filter.ref = f"A1:{L(len(cols))}{n}"
-        dvg = DataValidation(type="list", formula1=f"='{cls} DPS'!${C['Key']}$2:${C['Key']}${n}")
-        wi.add_data_validation(dvg)   # one generator list (first class); other classes can type a key
-        if cls == list(results)[0]:
+        if cls == list(results)[0]:   # one generator list (first class); other classes can type a key
+            dvg = DataValidation(type="list", formula1=f"'{cls} DPS'!${C['Key']}$2:${C['Key']}${n}")
+            wi.add_data_validation(dvg)
             dvg.add(wi.cell([i for i, x in enumerate(INPUTS) if x[0] == "Generator"][0] + 2, 2))
     from openpyxl.workbook.properties import CalcProperties
     wb.calculation = CalcProperties(fullCalcOnLoad=True)   # formulas have no cached values until opened
