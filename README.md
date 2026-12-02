@@ -11,7 +11,7 @@
 
 **Season 16 (*Tyrael's Gambit*) just changed a lot of numbers. This repo puts them side by side with Season 15, for every class.**
 
-[Key findings](#key-findings) · [Charts](#the-charts) · [By class](#class-by-class) · [Skill values by rank](#skill-values-by-rank) · [Get the data](#get-the-data) · [Method](#how-it-was-built) · [Caveats](#read-this-before-quoting-a-number)
+[Key findings](#key-findings) · [Charts](#the-charts) · [By class](#class-by-class) · [Skill values by rank](#skill-values-by-rank) · [Skill DPS](#skill-dps-druid) · [Get the data](#get-the-data) · [Method](#how-it-was-built) · [Caveats](#read-this-before-quoting-a-number)
 
 </div>
 
@@ -247,13 +247,96 @@ The most even split (17 up, 8 down, median 1.14×, the lowest). Payback and Razo
 
 Other classes use the same script: `rank_tables.py <d4data_root> roster.json <out_dir> Barbarian Necromancer ...` adds a sheet per class. It runs for all eight classes today; only Druid is published so far.
 
+## Skill DPS (Druid)
+
+**New:** a single-target DPS model for every Druid skill and upgrade, built from the same live Season 16 data (build **3.3.0.74415**). Open [`data/D4_S16_dps.xlsx`](data/D4_S16_dps.xlsx?raw=true): change any yellow cell on **Inputs** (weapon, Attack Speed, cooldown reduction, cost reduction, Spirit regen, skill rank, generator) and every number on **Druid DPS** recomputes. The same numbers at the default inputs are in [`dps_druid.csv`](data/csv/dps_druid.csv), and by rank 1 to 40 in [`dps_druid_by_rank.csv`](data/csv/dps_druid_by_rank.csv).
+
+Everything is **% weapon damage per second against one target**, with no crits, Vulnerable, Overpower, gear, aspects, Paragon or passives. It ranks skills by their own numbers; it is not a build calculator.
+
+### How one row is computed
+
+```text
+character attacks/s  = weapon base (1.0) x (1 + weapon type modifier) x (1 + Attack Speed bonus)
+skill attacks/s      = character attacks/s x the skill's own multiplier            (game formula tAttackSpeed)
+cast time            = 1 / skill attacks/s                                          (or a channel period / dash length, see below)
+damage per cast      = sum of direct hits x hits per cast  +  DoT rate x DoT duration (game formulas, at the chosen rank)
+casts per second     = 1 / cast time, capped at 1 / (cooldown x (1 - CDR))  or  1 / (charge recharge x (1 - CDR))
+sustained DPS        = damage per cast x casts per second
+```
+
+| Column | What it answers |
+|---|---|
+| **Dmg per cast** | Direct + DoT damage one cast deals to one target. Split into *Direct* and *DoT*. |
+| **Spam DPS** | Damage per cast ÷ cast time: what a cast is worth per second spent casting, ignoring cooldown and Spirit. |
+| **Sustained DPS** | Casting it as often as cooldown allows. For cooldown skills this is what the skill **adds** to a rotation, not a rotation on its own. Assumes DoTs from repeated casts **stack** (each runs its full duration). |
+| **Sustained DPS (DoT refresh)** | Same, but a new cast only **refreshes** the DoT, so DoT damage per second can never exceed its rate. Identical to the column above unless a DoT is recast before it ends. |
+| **Spirit loop DPS** | A Spirit spender alternating with the *Generator* input (Earth Spike by default): just enough generator casts to pay for each spender cast, net of Spirit regen. |
+| **Spirit per second** | Spirit generated minus spent while casting it continuously. |
+| **Upper-bound DPS** | Every spawned projectile, chain or strike hits the target, chance effects at their expected value, conditional bonuses (stacks, Berserking, Vulnerable) at max. A ceiling, not an expectation. |
+| **Quality** | *Data*: every count and duration is a game formula. *Data + tooltip*: a hit count is read from tooltip text. *Includes assumptions*: see the row's *Components* column. *Not derivable*: blank on purpose. |
+
+### Direct hits vs damage over time
+
+DoTs are separate **buffs** in the game data (`bDealsDOT`), not payloads, which is why the [rank tables](#skill-values-by-rank) list Rabies at a 28% bite plus a "payload 3" of 300%: the 300% is the poison total. The model reads the DoT's **per-second rate and duration** straight from the buff, so Rabies at rank 15 is 71.4% bite + 127.5%/s for 6 s = **836.4% per cast**. Every Druid DoT buff has `tMaxStackCount = 1` (one instance per target). Whether a recast adds the remaining damage or just restarts the timer is **not in the data**, so both answers are shown. It only matters when a DoT can be recast before it ends: **Rabies with Relapse or Superinfection** (no cooldown) drops from 836 to 199 %/s (Relapse) if poison only refreshes. The lucky-hit formulas spread a skill's proc chance over `duration × 2` ticks, which suggests DoTs tick every 0.5 s; tick rate does not change DPS here.
+
+### Attack speed
+
+Each skill carries its own attack-speed formula (game data):
+
+| Skill | Multiplier on character attacks/s | Effect of +Attack Speed |
+|---|:---:|---|
+| Earth Spike | 1.5x | casts faster |
+| Landslide, Boulder | 1.25x (Landslide *Land Mine* 2.19x) | casts faster |
+| Claw, Maul | 1.1x (Claw *Cast Speed* 1.32x; Maul *Stone Fists* 0.88x) | casts faster |
+| Shred, Tornado, Wind Shear | 1.0x (their *Cast Speed* upgrades: 1.2x) | casts faster |
+| Lightning Storm, Stone Burst | 1.0x | **ticks faster**: strike / growth period = 0.5 s ÷ attack speed |
+| **Lacerate** | 1.0x | **more damage per cast**: each strike's damage contains attack speed, the dash length is fixed at 2 s |
+| **Trample** | **constant 1** | **nothing**: the formula ignores attack speed |
+| Wolves (passive bites) | pet attacks/s x 1.15 | only the *Pet attacks per second* input |
+| Ravens, Poison Creeper (passive) | fixed 5 s / 7 s periods | nothing |
+
+Weapon speed comes from the data too (*Inputs* sheet): staff and two-handed sword ±0%, two-handed mace / axe / polearm / scythe **−10%**, quarterstaff, one-handed axe / mace / sword / scythe and totem **+10%**, dagger and wand +20%. How an off-hand totem combines with a one-handed weapon is not in the data, so pick the main hand. The weapon's base 1.0 attacks per second is an **assumption** (the data stores only the ± modifier), so it is an input. Animation breakpoints, cancel windows and travel time are not modelled.
+
+### Cooldowns, Spirit and forms
+
+- Cooldowns, charges and Spirit costs are the game formulas per variant (e.g. *Mega Bear Punch* raises Pulverize to 50 Spirit; *Twin Storms* gives Hurricane 2 charges on a 20 s recharge, so it sustains 1 cast per 20 s). None of them changes with skill rank.
+- Spirit generated per Basic cast is the formula behind the tooltip's *Generate Spirit* line (Earth Spike 16, Maul 20, Claw / Storm Strike 15). Trample also generates 20. Spirit regen from other sources defaults to 0.
+- **Forms:** choosing Werebear or Werewolf for a skill changes none of its own numbers in the data, so those variants collapse into the *Base* row (listed in its notes). Only the native-form upgrade (*Human* / *Werebear* / *Werewolf* / *Versatile*, flag `Shapeshift_Default`) changes damage: +5%x or +10%x depending on the skill (e.g. Claw +5%x, Earth Spike +10%x). Form matters for form-specific passives and Paragon, which are outside this model.
+- **Toggles:** Hurricane *Derecho* and Lightning Storm *Hero of the Storm* are auras that run alongside your other skills while draining Spirit, so they have no cast time or Spirit loop; their DPS adds to whatever else you cast.
+- **Combo:** Shred performs one attack of its trio per cast (assumed), so one cast = a third of 100% + 150% + 300%.
+
+### What it shows (rank 15, staff, 0% Attack Speed, single target)
+
+| Category | Highest sustained DPS (%/s) | Notes |
+|---|---|---|
+| Basic | **Maul** *Reckless Rage* 785, Earth Spike *Aftershock* 620, Storm Strike *Focused Strike* 612 | Reckless Rage is 3.5x damage for 10 less Spirit: on one target it out-damages most Core skills. Earth Spike's 1.5x speed makes it the strongest base generator (344). |
+| Core | **Pulverize** *Mega Bear Punch* 1,658 and *Shockwave* 1,403; Landslide *Vengeance of Earth* 999 | With Earth Spike paying for Spirit: about 770 for both Pulverize upgrades. |
+| Wrath | **Rabies** *Superinfection* 12,311 if poison stacks, 2,111 if it only refreshes | Superinfection's damage bonus is **1500%x** in the live data (`SF_28 = 15`): 300% becomes 4,800% at rank 1. Worth checking in game before trusting it. |
+| Companion | **Ravens** *Raven Flock* passive 275 | Wolves' passive (82-123) depends on the assumed pet speed. |
+| Ultimate | **Lacerate** *Hunter Killer* 3,902 per cast, 111 sustained (35 s cooldown) | Its damage per cast rises 1:1 with attack speed. |
+
+Conservative hit counts make AoE skills look weak on one target (Tornado 89, Landslide base 175): the *Upper-bound* column shows the other end.
+
+### What is assumed or left blank
+
+- **Not derivable, left blank:** Cataclysm's single-target hits (strikes "wildly" every 0.11 s; twisters every 1.35 s; Tectonic Spike frequency is not in the data). Its upper bound assumes every strike hits, which is far too high.
+- **Hit counts from tooltip text, not formulas:** Claw *Viper Strikes* attacks twice, Storm Strike *Focused Strike* chains to the same target, Wolves' *Feral Dash* (every wolf hits), Pulverize *Shockwave* spikes, Trample *Trampled Earth* pillars, Earthen Bulwark explosions.
+- **Assumed (row says why):** Landslide pillars on one target (1, or all with *Vengeance of Earth*); Lightning Storm 1 strike per period hits; Boulder 1 hit per boulder (upper bound: one every 0.2 s for its lifetime); Shred combo per cast; Stone Burst channelled to full size then detonated; Lacerate's 2 s dash as cast time; Poison Creeper *Toxic Vegetation* buff mapping; pet base speed 1.0; weapon base speed 1.0.
+- **Data quirks handled explicitly:** Ravens `SF_4` is malformed in the game file (taken as the tooltip's 6 s) and `SF_23` is empty (taken as 0); unique-item and legendary terms are 0, as in the rest of the repo; Stone Strike, Enhanced Trample and Enhanced Rabies use upgrade flags whose names are not recoverable, so they appear as `Mod14`, `Mod1`, `Mod2`.
+- **Not modelled:** Greater Pulverize's split bonus, Omnibolt, Rumbling / Living Stones timing, Enhanced Rabies (its tooltip reuses the cost-reduction value 10), Boulder's unattached poison buff, Lacerate payload 2.
+
+Each upgrade is evaluated **alone** (Base + one upgrade), like the rank tables. The workbook's **README** sheet repeats these definitions.
+
+**Other classes:** the model is driven by a per-class spec, [`pipeline/src/dps_spec/druid.json`](pipeline/src/dps_spec/druid.json), that says which payloads and DoT buffs make up one cast and how many hit; every number in it is a game formula evaluated against the skill's own data. A new class needs only a new spec file.
+
 ## Get the data
 
 | File | What it is |
 |---|---|
 | [`data/D4_S15_vs_S16_skill_damage.xlsx`](data/D4_S15_vs_S16_skill_damage.xlsx?raw=true) | **The main deliverable.** 7 sheets, named tables, formulas that recalculate. |
 | [`data/D4_S16_skill_ranks.xlsx`](data/D4_S16_skill_ranks.xlsx?raw=true) | **Per-rank values (R1 to R40)** for every Druid skill from the live S16 data. Sheets: `README`, `Druid` (table `DruidRanks`), `Druid unresolved`, `Rank tables`. See [Skill values by rank](#skill-values-by-rank). |
-| [`data/csv/`](data/csv) | The same tables as UTF-8 CSV (`skills`, `payloads`, `notes_numeric`, `notes_text_only`, `class_summary`, plus `skill_ranks_druid` and `skill_ranks_druid_unresolved`). |
+| [`data/D4_S16_dps.xlsx`](data/D4_S16_dps.xlsx?raw=true) | **Single-target DPS model** for every Druid skill and upgrade with live formulas. Sheets: `README`, `Inputs`, `Druid DPS`, `Druid DPS terms` (damage by rank behind the formulas). See [Skill DPS](#skill-dps-druid). |
+| [`data/csv/`](data/csv) | The same tables as UTF-8 CSV (`skills`, `payloads`, `notes_numeric`, `notes_text_only`, `class_summary`, plus `skill_ranks_druid`, `skill_ranks_druid_unresolved`, `dps_druid` and `dps_druid_by_rank`). |
 | [`data/Notes_numeric_paste_ready.tsv`](data/Notes_numeric_paste_ready.tsv) | The 176-row numeric table as tab-separated text (with `Δ` and `×` as live formulas) for pasting into a sheet. |
 | [`pipeline/d4_s15_s16_pipeline.zip`](pipeline/d4_s15_s16_pipeline.zip?raw=true) | The scripts and prompt that rebuild both workbooks from the raw sources. Same files as [`pipeline/src/`](pipeline/src), zipped. |
 | [`pipeline/postprocess/`](pipeline/postprocess) | The two scripts used to audit and rebuild the *Notes - numeric* sheet afterwards (provided for audit; not standalone). |
@@ -316,6 +399,7 @@ flowchart LR
 > [!WARNING]
 > - **Payloads are not DPS.** They are rank-1 coefficients of weapon damage with every upgrade off. Gear, aspects, Paragon, passives, attack speed, Lucky Hit and crit are excluded on purpose.
 > - **S16 "final" is PTR data plus Blizzard's blue post-PTR lines.** The live S16 datamine was not published when this was built (workbook date 2026-12-01). A post-PTR change that the notes do not state as "from X to Y" is invisible here. The live branch (`3.3`, build 3.3.0.74415) is now out: the rank workbook uses it, and it shows 3 Druid payloads that the comparison workbook still has at PTR values (see [Skill values by rank](#skill-values-by-rank)).
+> - **DPS is a model, not a measurement.** One target, no crits or gear, each upgrade alone, base weapon speed 1.0 assumed, hit counts partly from tooltip text or assumptions (every row says which). Use it to compare skills, not to predict your character sheet.
 > - **Rank values are per-payload coefficients too.** R16 to R40 assume you have the bonus ranks; the sheet does not say how to get them. Companion pets (wolves, ravens, creepers) are shown through the summoning skill's own payloads only.
 > - **Matching is by value.** Patch-note lines are linked to payloads because the numbers agree; payload IDs themselves are opaque, so a coincidence is possible. 11 of 49 damage lines match no single payload (they are displayed totals or bonuses). The `Payloads` sheet shows the source of every value so you can audit it.
 > - **Averages vs medians.** The workbook's `NotesSummary` sheet averages every numeric line per class regardless of unit, so it is only a rough index; the charts use the **median of damage-related lines** instead.
@@ -334,11 +418,12 @@ Spot-found a wrong number? Please open an issue with the row and the patch-note 
 ├── data/
 │   ├── D4_S15_vs_S16_skill_damage.xlsx
 │   ├── D4_S16_skill_ranks.xlsx   Druid skill values at ranks 1-40 (live S16)
+│   ├── D4_S16_dps.xlsx           Druid single-target DPS model with adjustable inputs (live S16)
 │   ├── Notes_numeric_paste_ready.tsv
-│   └── csv/                    skills, payloads, notes_numeric, notes_text_only, class_summary, skill_ranks_druid(_unresolved)
+│   └── csv/                    skills, payloads, notes_numeric, notes_text_only, class_summary, skill_ranks_druid(_unresolved), dps_druid(_by_rank)
 ├── pipeline/
 │   ├── d4_s15_s16_pipeline.zip   the same files as src/, zipped
-│   ├── src/                      parse, extract, merge, build, rank_tables scripts + roster + the Claude Code prompt
+│   ├── src/                      parse, extract, merge, build, rank_tables, dps_tables scripts + dps_spec/ + roster + the Claude Code prompt
 │   └── postprocess/              audit + rebuild of the numeric Notes sheet
 └── scripts/make_charts.py      regenerates every chart from the workbook
 ```
@@ -393,10 +478,29 @@ python -I scripts/rank_tables.py ../../d4data_3.3 roster.json ../../data Druid
 It reuses the formula evaluator in `extract_datamine.py` with the skill rank (`sLevel`) set to each rank in turn, and reads each skill's max points from `SkillTreeRewards.gam.json` (now in `sparse_patterns.txt`).
 </details>
 
+<details>
+<summary><b>Rebuild the DPS model</b></summary>
+
+```bash
+pip install openpyxl
+cd pipeline/src
+python -I scripts/dps_tables.py ../../d4data_3.3 dps_spec ../../data Druid
+```
+
+| Argument | What it does |
+|---|---|
+| `<d4data_root>` | The checked-out live branch. Also needs the `ItemType` files (weapon speed), now in `sparse_patterns.txt`. |
+| `dps_spec` | Folder of per-class specs (`druid.json`): which payloads and DoT buffs make one cast, hit counts and their source. |
+| `<out_dir>` | Writes `D4_S16_dps.xlsx` there and `dps_<class>.csv` / `dps_<class>_by_rank.csv` to `<out_dir>/csv/`. |
+| `Druid ...` | One or more classes that have a spec file. `--max-rank N` sets the last rank (default 40). |
+
+Every value is evaluated at attack speed 1 and 2 to find whether it scales with attack speed (exponent −1, 0 or 1), so the workbook can keep attack speed as a live input. The workbook's formulas were checked against the script's own numbers in LibreOffice at the defaults and at changed inputs (0 mismatches over 2,384 cells each).
+</details>
+
 ## Sources and credits
 
 - **Patch notes:** [Blizzard, Diablo IV Patch Notes](https://news.blizzard.com/en-us/article/24316980/diablo-iv-patch-notes) (version 3.3.0).
-- **Game data:** the community [**d4data**](https://github.com/DiabloTools/d4data) datamine, branches `3.2` and `3.3_ptr` (comparison workbook) and `3.3` live, build 3.3.0.74415 (rank workbook).
+- **Game data:** the community [**d4data**](https://github.com/DiabloTools/d4data) datamine, branches `3.2` and `3.3_ptr` (comparison workbook) and `3.3` live, build 3.3.0.74415 (rank and DPS workbooks).
 - Built with [Claude](https://claude.ai) for the research, parsing and charts, and audited and extended by hand in Excel.
 
 ## Legal

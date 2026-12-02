@@ -54,8 +54,9 @@ def power_sf(root, name):
 
 
 class Ctx:
-    def __init__(self, sf, tables, flags, root=None, rank=1):
+    def __init__(self, sf, tables, flags, root=None, rank=1, aps=1.0, power_as=1.0, zero=()):
         self.sf, self.tables, self.flags, self.root, self.rank = sf, tables, flags, root, rank
+        self.aps, self.power_as, self.zero = aps, power_as, zero   # attack speed inputs; ids taken as 0 (dps_tables.py)
         self.memo = {}
         self.stack = set()
 
@@ -238,13 +239,17 @@ def evaluate(text, ctx):
                 sf2 = power_sf(ctx.root, other)
                 if sf2 is None:
                     raise Unresolved("PowerTag." + other)
-                return Ctx(sf2, ctx.tables, ctx.flags, ctx.root, ctx.rank).sf_val(n)
+                return Ctx(sf2, ctx.tables, ctx.flags, ctx.root, ctx.rank, ctx.aps, ctx.power_as, ctx.zero).sf_val(n)
             return xref
         m = re.fullmatch(r"Mod\.(\w+)", name)
         if m:
             return lambda f=m.group(1): 1.0 if f in ctx.flags else 0.0
-        if name in ("PowerFinalizedAttackSpeed", "Attacks_Per_Second_Total"):
-            return lambda: 1.0          # tooltips are shown at neutral attack speed (Lacerate 600% only works with 1.0)
+        if name == "PowerFinalizedAttackSpeed":
+            return lambda: ctx.power_as  # tooltips are shown at neutral attack speed (Lacerate 600% only works with 1.0)
+        if name == "Attacks_Per_Second_Total":
+            return lambda: ctx.aps
+        if name in ctx.zero:
+            return lambda: 0.0
         if re.search(r"(_Bonus|Bonus_|Potency|Percent_Bonus)", name) and not name.startswith(("Affix", "SNO")):
             return lambda: 0.0          # generic "% bonus from gear/paragon" terms: no bonus in the base reading
         def bad():
