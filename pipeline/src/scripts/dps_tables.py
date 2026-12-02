@@ -50,7 +50,7 @@ INPUTS = [  # name, label, default, note
     ("CDR", "Cooldown Reduction (%)", 0.0, "Applied to cooldowns and charge recharge times."),
     ("RCR", "Resource Cost Reduction (%)", 0.0, "Applied to Spirit costs (and Spirit drain of auras)."),
     ("Regen", "Spirit regeneration per second", 0.0, "From all sources outside skills. 0 = Spirit comes only from Basic skills."),
-    ("Rank", "Skill rank (1-%d)" % MAX_RANK, 15, "15 = max from skill points; 16+ needs +Ranks (see D4_S16_skill_ranks.xlsx)."),
+    ("Rank", "Skill rank (1-%d)" % MAX_RANK, min(15, MAX_RANK), "15 = max from skill points; 16+ needs +Ranks (see D4_S16_skill_ranks.xlsx)."),
     ("Generator", "Generator for Spirit loops", None, "Skill | Mode | Variant of the Basic skill paired with each spender."),
     ("PetAPS", "Pet attacks per second", 1.0, "ASSUMED 1.0: companions' own base attack speed is not in the data."),
     ("WeaponDamage", "Weapon damage (for absolute DPS)", 1000.0, "Illustrative only: absolute DPS = % DPS / 100 x this."),
@@ -202,7 +202,7 @@ def build_row(skill, row, vname, flags):
                 continue
             series = [skill.ev(expr, flags, r, 1.0) * 100 for r in RANKS]   # % weapon damage at speed 1
             # damage must scale with rank the same way at any speed for value(speed) = series * speed^k to hold
-            if abs(skill.ev(expr, flags, 2, 2.0) * 100 - series[1] * 2 ** kk) > 1e-6 * max(1, abs(series[1])):
+            if abs(skill.ev(expr, flags, MAX_RANK, 2.0) * 100 - series[-1] * 2 ** kk) > 1e-6 * max(1, abs(series[-1])):
                 raise NotLinear(expr)
             key = (bucket, kk)
             terms[key] = [a + b for a, b in zip(terms.get(key, [0.0] * len(RANKS)), series)]
